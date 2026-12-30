@@ -1,0 +1,2255 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="IBED">
+<title>IBED</title>
+<style>
+:root{
+  --text:#2b1a0c;
+  --soft:#5a3f28;
+  --wood:#8a5a2b;
+  --accent:#3b2112;
+  --surface:#ffffff;
+  --surface-2:#f4f4f5;
+  --border:rgba(0,0,0,.09);
+  --veio:repeating-linear-gradient(91deg,transparent 0 23px,rgba(60,30,10,.16) 25px 27px,transparent 29px 61px,rgba(255,225,185,.14) 68px 79px),repeating-linear-gradient(88.5deg,rgba(70,35,12,.11) 0 2px,transparent 2px 13px);
+  --clara:var(--veio),linear-gradient(120deg,#f1d9b4,#e3bd8d 55%,#efd3aa);
+  --escura:var(--veio),linear-gradient(120deg,#4a2b17,#2f190c 55%,#46281a);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#8a5c38}
+body{
+  background:none;
+  color:var(--text);
+  font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  min-height:100vh;
+  padding:max(14px,env(safe-area-inset-top)) 20px 130px;
+  -webkit-tap-highlight-color:transparent;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  background:
+    radial-gradient(ellipse at 50% 0,rgba(255,225,185,.35),transparent 65%),
+    repeating-linear-gradient(90deg,transparent 0 178px,rgba(45,22,8,.45) 178px 180px),
+    repeating-linear-gradient(91deg,transparent 0 23px,rgba(60,30,10,.2) 25px 27px,transparent 29px 61px,rgba(255,220,175,.13) 68px 79px),
+    repeating-linear-gradient(88.5deg,rgba(70,35,12,.14) 0 2px,transparent 2px 13px),
+    linear-gradient(100deg,#8a5c38,#a9764a 45%,#825431);
+}
+body.t-escura::before{filter:brightness(.52)}
+body.t-clara::before{filter:brightness(1.28) saturate(.85)}
+body.sem-dias main section[data-sec="semana"]{display:none}
+body.ocultar-concluidas #tlista li.concluida{display:none}
+
+main{
+  display:grid;
+  grid-template-columns:1.55fr 1fr;
+  gap:14px;
+  max-width:1120px;
+  margin:auto;
+  align-items:stretch;
+}
+section{
+  position:relative;
+  overflow:hidden;
+  border-radius:28px;
+  padding:18px 22px;
+  background:var(--clara);
+  color:#2b1a0c;
+  border:1px solid rgba(255,240,215,.65);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.75),0 18px 40px rgba(40,20,6,.2);
+  animation:entra .45s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes entra{from{opacity:0;transform:translateY(18px) scale(.98)}}
+section::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:radial-gradient(420px circle at var(--mx,20%) var(--my,-10%),rgba(255,255,255,.35),transparent 60%);
+}
+.larga{grid-column:1/-1}
+.oculto{display:none!important}
+
+/* Topo / Hora */
+.hora{
+  grid-column:1/-1;
+  background:none;
+  border:0;
+  box-shadow:none;
+  text-align:center;
+  align-items:center;
+  padding:4px 0 6px;
+  color:#fff;
+  --soft:#fff;
+  -webkit-user-select:none;
+  user-select:none;
+  -webkit-touch-callout:none;
+}
+.hora::after{display:none}
+#ola{font-size:20px;font-weight:500;text-shadow:0 2px 8px rgba(40,18,4,.55)}
+#relogio{font-size:clamp(74px,10vw,108px);font-weight:600;letter-spacing:-.05em;font-variant-numeric:tabular-nums;line-height:1;color:#fff;text-shadow:0 8px 30px rgba(40,18,4,.45)}
+#data{font-size:20px;color:#fff;margin-top:4px;font-weight:500;text-shadow:0 2px 8px rgba(40,18,4,.55)}
+
+h2{font-size:19px;font-weight:700;letter-spacing:-.02em;margin-bottom:8px}
+h3{font-size:15px;font-weight:700;margin-bottom:6px}
+.soft{color:var(--soft)}
+
+/* Clima */
+section[data-sec="clima"]{
+  grid-column:1/-1;
+  background:var(--escura);
+  color:#fff4e3;
+  --soft:#ecd5b4;
+}
+.clima-topo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.clima-principal{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#temp{font-size:58px;font-weight:300;line-height:1;font-variant-numeric:tabular-nums}
+.clima-stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+  gap:8px;
+  margin:10px 0 12px;
+}
+.clima-stat{
+  background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,240,215,.16);
+  border-radius:16px;
+  padding:8px 12px;
+  font-size:13px;
+}
+.clima-stat b{display:block;font-size:16px;margin-top:2px;color:#fff}
+#horas{position:relative;margin-top:8px;background:rgba(255,255,255,.94);border-radius:22px;color:#1c1c1e;z-index:1}
+#rolagem{overflow-x:auto;scrollbar-width:none;padding:4px 0;min-height:168px}
+#rolagem::-webkit-scrollbar{display:none}
+#rolagem p{padding:12px 56px}
+#rolagem svg{display:block}
+#horas button{position:absolute;top:50%;transform:translateY(-50%);width:40px;min-height:40px;padding:0;font-size:24px;background:rgba(255,255,255,.92);color:#1c1c1e;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+#hant{left:6px}#hprox{right:6px}
+#semana{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;text-align:center}
+.dia-card{background:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.7);border-radius:18px;padding:10px 6px}
+
+/* Controles */
+input,button,.link,select,textarea{
+  font:inherit;
+  min-height:42px;
+  border:0;
+  border-radius:99px;
+  padding:8px 16px;
+  background:#fff;
+  color:#2b1a0c;
+  font-weight:600;
+  box-shadow:0 3px 10px rgba(40,20,6,.12);
+  transition:transform .15s,background .2s,opacity .2s;
+  cursor:pointer;
+}
+input:not([type="checkbox"]):not([type="range"]),select,textarea{cursor:text;font-weight:500}
+select{cursor:pointer}
+button:active,.link:active{transform:scale(.96)}
+.link{display:inline-flex;align-items:center;text-decoration:none;gap:6px}
+.btn-escuro{background:#3b2112;color:#fff4e3}
+.btn-spotify{background:#1DB954;color:#08180d}
+.btn-perigo{background:rgba(220,38,38,.12);color:#b91c1c}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row-between{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+
+/* Widgets */
+#widgets{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+#widgets button{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:space-between;
+  aspect-ratio:1.5;
+  border-radius:26px;
+  padding:14px 16px;
+  text-align:left;
+  background:var(--clara);
+  color:#2b1a0c;
+  border:1px solid rgba(255,240,215,.65);
+  box-shadow:0 16px 36px rgba(40,20,6,.18);
+}
+#widgets b{font-size:38px;font-weight:600;letter-spacing:-.03em;line-height:1}
+#widgets small{font-size:13px;opacity:.85}
+#widgets #wradio,#widgets #wtar{background:var(--escura);color:#fff4e3}
+#wsem{color:#8c1d0c;font-weight:700}
+
+/* Calendário */
+#cal{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:4px 0;font-size:15px}
+#cal span{padding:7px 0;border-radius:99px}
+#cal .hoje{background:#d70015;color:#fff;font-weight:700}
+
+/* Música & Spotify */
+.musica-grid{display:grid;grid-template-columns:1fr 1.45fr;gap:14px}
+@media(max-width:900px){
+}
+#radio{display:block;width:100%;font-size:18px;font-weight:700;padding:14px;border-radius:18px;background:linear-gradient(135deg,#d6083b,#c2410c);color:#fff}
+#eq{display:flex;gap:5px;height:44px;align-items:flex-end;margin-top:4px}
+#eq i{width:8px;height:6px;border-radius:4px;background:#3b2112}
+.tocando #eq i{animation:eq .8s ease-in-out infinite alternate}
+#eq i:nth-child(2n){animation-delay:.25s}#eq i:nth-child(3n){animation-delay:.5s}
+@keyframes eq{to{height:42px}}
+
+/* Tempo: Alarmes, Timer, Cronômetro */
+.grande{font-size:56px;font-weight:200;font-variant-numeric:tabular-nums;margin-bottom:8px;line-height:1.1}
+.timer-bar{width:100%;height:8px;border-radius:99px;background:rgba(0,0,0,.1);overflow:hidden;margin-bottom:10px}
+.timer-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8a5a2b,#d97706);transition:width .2s linear}
+.laps-list{max-height:140px;overflow-y:auto;margin-top:8px;display:flex;flex-direction:column;gap:4px}
+.laps-list div{display:flex;justify-content:space-between;font-size:14px;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.55);font-variant-numeric:tabular-nums}
+#lista li{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid rgba(43,26,12,.12);font-size:18px}
+#lista li .alarme-meta{display:flex;flex-direction:column;gap:2px}
+#lista li small{font-size:12px;color:var(--soft)}
+
+/* Tarefas */
+.tar-stats{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:10px;font-size:14px}
+.tar-progress{flex:1;min-width:140px;height:10px;border-radius:99px;background:rgba(0,0,0,.1);overflow:hidden}
+.tar-progress i{display:block;height:100%;background:linear-gradient(90deg,#16a34a,#22c55e);width:0;transition:width .25s ease}
+.tar-filtros{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tar-filtros button{min-height:34px;padding:5px 12px;font-size:13px;background:rgba(255,255,255,.65);box-shadow:none}
+.tar-filtros button.ativa{background:#3b2112;color:#fff4e3}
+#tlista li{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;margin-top:8px;border-radius:16px;background:rgba(255,255,255,.62);font-size:17px}
+#tlista label{flex:1;display:flex;align-items:center;gap:10px;cursor:pointer}
+#tlista input[type=checkbox]{min-height:0;width:22px;height:22px;accent-color:#3b2112;box-shadow:none}
+#tlista input:checked+span{text-decoration:line-through;opacity:.5}
+.prio-tag{font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;text-transform:uppercase;letter-spacing:.03em}
+.prio-alta{background:rgba(220,38,38,.15);color:#b91c1c}
+.prio-media{background:rgba(217,119,6,.16);color:#b45309}
+.prio-baixa{background:rgba(22,163,74,.14);color:#15803d}
+
+/* Navegação inferior */
+nav{
+  position:fixed;
+  left:50%;
+  bottom:max(10px,env(safe-area-inset-bottom));
+  transform:translateX(-50%);
+  display:flex;
+  gap:4px;
+  padding:6px;
+  border-radius:30px;
+  background:var(--clara);
+  border:1px solid rgba(255,240,215,.7);
+  box-shadow:0 14px 36px rgba(40,20,6,.28);
+  white-space:nowrap;
+  z-index:15;
+}
+nav button{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:2px;
+  min-width:74px;
+  background:none;
+  box-shadow:none;
+  border-radius:22px;
+  font-size:11px;
+  padding:7px 10px;
+  color:#2b1a0c;
+}
+nav button.ativa{background:#3b2112;color:#fff4e3}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+nav button span{font-size:19px;line-height:1}
+
+/* Mic flutuante */
+#mic{
+  position:fixed;
+  z-index:20;
+  top:max(10px,env(safe-area-inset-top));
+  right:12px;
+  border-radius:99px;
+  background:var(--escura);
+  color:#fff4e3;
+  max-width:min(360px,74vw);
+  text-align:left;
+  border:1px solid rgba(255,240,215,.35);
+  box-shadow:0 8px 24px rgba(0,0,0,.28);
+  font-size:14px;
+  padding:8px 14px;
+}
+#mic.escutando-ativo{outline:2px solid #0a84ff;box-shadow:0 0 0 6px rgba(10,132,255,.25)}
+
+/* Descanso (Flip Clock) e Alarme */
+#descanso{position:fixed;inset:0;background:#000;display:flex;align-items:center;justify-content:center;gap:3vw;perspective:1200px;opacity:0;visibility:hidden;transition:.6s;z-index:40}
+#descanso.on{opacity:1;visibility:visible}
+.placa{position:relative;width:42vw;height:40vw;max-height:70vh;font-size:27vw;font-weight:700;font-variant-numeric:tabular-nums;color:#f2f2f7;perspective:1200px}
+.placa div{position:absolute;left:0;width:100%;height:50%;overflow:hidden;background:linear-gradient(#2c2c2e,#1c1c1e);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.placa span{position:absolute;left:0;width:100%;height:200%;display:flex;align-items:center;justify-content:center}
+.placa .t,.placa .ft{top:0;border-radius:3vw 3vw 0 0;transform-origin:bottom;border-bottom:2px solid #000}
+.placa .b,.placa .fb{top:50%;border-radius:0 0 3vw 3vw;transform-origin:top}
+.placa .b span,.placa .fb span{top:-100%}
+.placa .t span,.placa .ft span{top:0}
+.ft{animation:cai .3s ease-in forwards}
+.fb{transform:rotateX(90deg);animation:sobe .3s .3s ease-out forwards}
+@keyframes cai{to{transform:rotateX(-90deg)}}
+@keyframes sobe{to{transform:rotateX(0)}}
+
+#toque{position:fixed;inset:0;background:rgba(15,15,20,.94);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;gap:22px;font-size:44px;font-weight:700;z-index:50}
+#toque button{font-size:20px;padding:14px 36px;background:#ff453a;color:#fff}
+
+/* Overlays IA e Conversas (Modern Minimalist Dark) */
+.ibed-overlay{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(9,9,11,.62);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.ibed-overlay.on{display:flex}
+.ibed-window{
+  width:min(760px,100%);
+  max-height:min(88vh,860px);
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  padding:22px;
+  border-radius:20px;
+  color:#f4f4f5;
+  background:#111113;
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 24px 80px rgba(0,0,0,.55);
+}
+.ibed-window header{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:12px}
+.ibed-window header h2{margin:0;font-size:18px;font-weight:600;color:#fff}
+.ibed-window header p{font-size:13px;color:#a1a1aa;margin-top:2px}
+.ibed-window header button{min-width:38px;min-height:38px;padding:0;background:#27272a;color:#f4f4f5;box-shadow:none;border-radius:10px}
+#ia-mensagens{overflow:auto;min-height:240px;max-height:54vh;display:flex;flex-direction:column;gap:10px;padding:4px}
+.ibed-msg{max-width:85%;padding:11px 14px;border-radius:14px;white-space:pre-wrap;line-height:1.45;font-size:15px}
+.ibed-msg.user{align-self:flex-end;background:#2563eb;color:#fff}
+.ibed-msg.assistant{align-self:flex-start;background:#27272a;color:#f4f4f5}
+.ibed-boasvindas{color:#a1a1aa;padding:12px;font-size:14px}
+#ia-form{display:flex;gap:8px}
+#ia-form input{flex:1;min-width:0;background:#1c1c1f;color:#fff;border:1px solid rgba(255,255,255,.12);border-radius:12px;box-shadow:none}
+#ia-form button,.ibed-actions button{background:#f4f4f5;color:#09090b;border-radius:12px;box-shadow:none;font-weight:600}
+.ibed-hint{font-size:12px;color:#71717a}
+#conv-lista{overflow:auto;display:flex;flex-direction:column;gap:8px;max-height:55vh}
+.ibed-conv{display:flex;gap:8px;align-items:center}
+.ibed-conv button:first-child{flex:1;text-align:left;background:#1c1c1f;color:#f4f4f5;border:1px solid rgba(255,255,255,.08);border-radius:12px;box-shadow:none;font-weight:500}
+.ibed-conv button:last-child{background:rgba(239,68,68,.15);color:#fca5a5;border-radius:12px;box-shadow:none}
+.ibed-actions{display:flex;flex-wrap:wrap;gap:8px}
+
+/* =====================================================================
+   CONFIGURAÇÕES: ESTILO MINIMALISTA & PROFISSIONAL (Linear / Apple / Vercel)
+   ===================================================================== */
+#cfg{
+  position:fixed;
+  inset:0;
+  z-index:35;
+  overflow:hidden;
+  background:rgba(9,9,11,.55);
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+  padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));
+  display:none;
+}
+#cfg.on{display:flex;align-items:center;justify-content:center}
+#cfg .cfg-shell{
+  width:min(960px,100%);
+  height:min(86vh,760px);
+  display:grid;
+  grid-template-columns:224px 1fr;
+  grid-template-rows:auto 1fr auto;
+  background:#ffffff;
+  color:#18181b;
+  border-radius:16px;
+  border:1px solid #e4e4e7;
+  box-shadow:0 24px 64px rgba(0,0,0,.22);
+  overflow:hidden;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
+}
+body.t-escura #cfg .cfg-shell{
+  background:#111113;
+  color:#f4f4f5;
+  border-color:#27272a;
+}
+.cfg-top{
+  grid-column:1/-1;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:16px 22px;
+  border-bottom:1px solid #e4e4e7;
+  background:#fafafa;
+}
+body.t-escura .cfg-top{border-bottom-color:#27272a;background:#141416}
+.cfg-top h2{margin:0;font-size:17px;font-weight:600;letter-spacing:-.01em}
+.cfg-top small{display:block;font-size:12px;color:#71717a;margin-top:2px}
+#cfg-topo-fechar{
+  min-height:34px;
+  padding:0 12px;
+  border-radius:8px;
+  background:transparent;
+  color:#52525b;
+  border:1px solid #e4e4e7;
+  box-shadow:none;
+  font-size:13px;
+  font-weight:500;
+}
+#cfg-topo-fechar:hover{background:#f4f4f5;color:#18181b}
+body.t-escura #cfg-topo-fechar{border-color:#27272a;color:#a1a1aa}
+body.t-escura #cfg-topo-fechar:hover{background:#27272a;color:#fff}
+
+.cfg-sidebar{
+  padding:12px 10px;
+  border-right:1px solid #e4e4e7;
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  overflow-y:auto;
+  background:#fafafa;
+}
+body.t-escura .cfg-sidebar{border-right-color:#27272a;background:#141416}
+.cfg-tab{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  width:100%;
+  min-height:38px;
+  padding:8px 12px;
+  border-radius:8px;
+  background:transparent;
+  box-shadow:none;
+  text-align:left;
+  font-weight:500;
+  font-size:14px;
+  color:#52525b;
+}
+.cfg-tab:hover{background:#f4f4f5;color:#18181b}
+.cfg-tab.ativa{background:#18181b;color:#ffffff;font-weight:600}
+body.t-escura .cfg-tab{color:#a1a1aa}
+body.t-escura .cfg-tab:hover{background:#1f1f23;color:#f4f4f5}
+body.t-escura .cfg-tab.ativa{background:#f4f4f5;color:#09090b}
+
+.cfg-pane-wrap{position:relative;overflow-y:auto;padding:22px 26px}
+.cfg-pane{display:none}
+.cfg-pane.ativa{display:block;animation:cfgFade .18s ease}
+@keyframes cfgFade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+.cfg-pane-header{margin-bottom:18px}
+.cfg-pane-header h3{font-size:16px;font-weight:600;margin-bottom:2px}
+.cfg-pane-header p{font-size:13px;color:#71717a}
+
+.cfg-group{
+  border:1px solid #e4e4e7;
+  border-radius:12px;
+  padding:16px 18px;
+  margin-bottom:16px;
+  background:#ffffff;
+}
+body.t-escura .cfg-group{border-color:#27272a;background:#18181b}
+.cfg-group h4{font-size:13px;font-weight:600;color:#3f3f46;margin-bottom:10px;text-transform:uppercase;letter-spacing:.04em}
+body.t-escura .cfg-group h4{color:#a1a1aa}
+
+#cfg label{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding:9px 0;
+  border-bottom:1px solid #f4f4f5;
+  font-size:14px;
+  font-weight:500;
+}
+body.t-escura #cfg label{border-bottom-color:#27272a}
+#cfg label:last-child{border-bottom:0;padding-bottom:2px}
+#cfg label.cfg-col{flex-direction:column;align-items:stretch;gap:6px;border-bottom:0;padding:6px 0}
+#cfg input:not([type=checkbox]),#cfg select{
+  width:100%;
+  min-height:38px;
+  padding:7px 12px;
+  border-radius:8px;
+  border:1px solid #d4d4d8;
+  background:#ffffff;
+  color:#18181b;
+  font-size:14px;
+  font-weight:400;
+  box-shadow:none;
+}
+body.t-escura #cfg input:not([type=checkbox]),body.t-escura #cfg select{
+  background:#09090b;
+  border-color:#3f3f46;
+  color:#f4f4f5;
+  color-scheme:dark;
+}
+#cfg input[type=checkbox]{
+  appearance:none;
+  -webkit-appearance:none;
+  width:40px;
+  height:22px;
+  min-height:22px;
+  padding:0;
+  border-radius:99px;
+  background:#d4d4d8;
+  position:relative;
+  flex-shrink:0;
+  box-shadow:none;
+  cursor:pointer;
+  transition:background .2s;
+}
+#cfg input[type=checkbox]::after{
+  content:"";
+  position:absolute;
+  top:2px;
+  left:2px;
+  width:18px;
+  height:18px;
+  border-radius:50%;
+  background:#fff;
+  box-shadow:0 1px 3px rgba(0,0,0,.25);
+  transition:transform .2s;
+}
+#cfg input[type=checkbox]:checked{background:#18181b}
+#cfg input[type=checkbox]:checked::after{transform:translateX(18px)}
+body.t-escura #cfg input[type=checkbox]{background:#3f3f46}
+body.t-escura #cfg input[type=checkbox]:checked{background:#22c55e}
+
+.cfg-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#cfg .cfg-btn{
+  min-height:36px;
+  padding:6px 14px;
+  border-radius:8px;
+  font-size:13px;
+  font-weight:500;
+  border:1px solid #d4d4d8;
+  background:#ffffff;
+  color:#18181b;
+  box-shadow:none;
+}
+#cfg .cfg-btn:hover{background:#f4f4f5}
+body.t-escura #cfg .cfg-btn{border-color:#3f3f46;background:#18181b;color:#f4f4f5}
+body.t-escura #cfg .cfg-btn:hover{background:#27272a}
+#cfg .cfg-btn-primario{
+  background:#18181b;
+  color:#ffffff;
+  border-color:#18181b;
+}
+#cfg .cfg-btn-primario:hover{background:#27272a}
+body.t-escura #cfg .cfg-btn-primario{background:#f4f4f5;color:#09090b;border-color:#f4f4f5}
+
+.cfg-badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:99px;font-size:12px;font-weight:600;background:#f4f4f5;color:#52525b}
+.cfg-badge.ok{background:#dcfce7;color:#15803d}
+.cfg-badge.warn{background:#fef3c7;color:#b45309}
+body.t-escura .cfg-badge.ok{background:rgba(34,197,94,.18);color:#86efac}
+body.t-escura .cfg-badge.warn{background:rgba(245,158,11,.18);color:#fcd34d}
+
+.cfg-list{display:flex;flex-direction:column;gap:8px;margin-top:10px;max-height:220px;overflow-y:auto}
+.cfg-item{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:10px 12px;
+  border-radius:10px;
+  border:1px solid #e4e4e7;
+  background:#fafafa;
+  font-size:13px;
+}
+body.t-escura .cfg-item{border-color:#27272a;background:#141416}
+.cfg-item b{display:block;font-size:13px}
+.cfg-item small{display:block;font-size:12px;color:#71717a}
+.cfg-item button{min-height:30px;padding:4px 10px;border-radius:7px;font-size:12px;box-shadow:none;border:1px solid #d4d4d8;background:#fff;color:#18181b}
+
+.cfg-footer{
+  grid-column:1/-1;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:12px 22px;
+  border-top:1px solid #e4e4e7;
+  background:#fafafa;
+}
+body.t-escura .cfg-footer{border-top-color:#27272a;background:#141416}
+#c-aviso{flex:1;min-width:220px;font-size:13px;color:#52525b}
+body.t-escura #c-aviso{color:#a1a1aa}
+.cfg-actions-right{display:flex;gap:8px}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:900px){main,.musica-grid{grid-template-columns:1fr!important}main>*{grid-column:1/-1!important}#semana{grid-template-columns:repeat(5,minmax(90px,1fr));overflow-x:auto}}
+@media(max-width:760px){
+  #cfg .cfg-shell{grid-template-columns:1fr;grid-template-rows:auto auto 1fr auto;height:92vh}
+  .cfg-sidebar{flex-direction:row;border-right:0;border-bottom:1px solid #e4e4e7;padding:8px 10px;overflow-x:auto;overflow-y:hidden}
+  body.t-escura .cfg-sidebar{border-bottom-color:#27272a}
+  .cfg-tab{width:auto;white-space:nowrap}
+  .cfg-pane-wrap{padding:16px}
+}
+@media(max-width:600px){
+  body{padding-left:10px;padding-right:10px;padding-top:60px}
+  #widgets{grid-template-columns:1fr 1fr!important}
+  nav{gap:0;padding:4px;width:calc(100% - 12px);justify-content:space-between}
+  nav button{min-width:0;flex:1;padding:6px 0;font-size:10px}
+  #relogio{font-size:21vw!important}
+  .grande{font-size:44px}
+}
+@media(orientation:portrait){.placa{width:44vw;height:50vw}}
+
+
+
+/* ==================== ACABAMENTO GERAL ==================== */
+section{border-radius:22px;padding:22px 24px}
+section::after{display:none}
+main{gap:16px}
+h2{font-size:21px}
+button,.link{transition:transform .12s,filter .15s,background-color .15s}
+button:hover:not(:disabled),.link:hover{filter:brightness(1.07)}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid #e8a84c;outline-offset:2px}
+
+/* ==================== MÚSICA ==================== */
+section.musica{background:linear-gradient(160deg,#2b1a10,#1a100a);color:#fbf1e2;--soft:#cdb598;border-color:rgba(255,220,170,.14)}
+.musica h2{margin:0}
+.musica h3{font-size:15px;margin-bottom:10px}
+.mu-topo{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.musica .mu-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;min-width:42px;padding:8px 16px;border-radius:12px;border:1px solid rgba(255,225,180,.16);background:rgba(255,235,205,.08);color:#fbf1e2;font-size:14px;font-weight:600;box-shadow:none;text-decoration:none;cursor:pointer}
+.musica .mu-primario{background:#e8a84c;border-color:#e8a84c;color:#241306}
+.musica .mu-spotify{background:#1ed760;border-color:#1ed760;color:#07210f}
+.mu-busca{display:flex;gap:8px;flex-wrap:wrap}
+.musica input:not([type=range]):not([type=file]),.musica select{min-height:46px;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,225,180,.18);background:#120b07;color:#fbf1e2;font-size:16px;box-shadow:none;min-width:0}
+.mu-busca input{flex:1 1 200px}
+.musica input::placeholder{color:#a08b73}
+.mu-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:12px 0 16px;padding:3px}
+.mu-chips button{flex:none;min-height:36px;padding:6px 14px;border-radius:99px;border:1px solid rgba(255,225,180,.18);background:transparent;color:#e9d6bc;font-size:13px;box-shadow:none}
+.mu-chips button.ativa{background:#fbf1e2;border-color:#fbf1e2;color:#241306}
+.mu-grade{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}
+.mu-info{font-size:13px;line-height:1.45}
+.mu-lista{list-style:none;max-height:480px;overflow-y:auto;margin-top:8px}
+.mu-lista[aria-busy]{opacity:.45;pointer-events:none}
+.mu-lista li{display:flex;align-items:center;gap:8px;padding:2px 4px;border-bottom:1px solid rgba(255,225,180,.09);border-radius:10px}
+.mu-lista li.atual{background:rgba(232,168,76,.18)}
+.musica .mu-faixa{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:6px;min-height:60px;background:none;border:0;box-shadow:none;color:inherit;text-align:left;cursor:pointer}
+.mu-thumb,.mu-capa{display:grid;place-items:center;flex:none;overflow:hidden;background:#3a2517;color:#e8a84c}
+.mu-thumb{width:48px;height:48px;border-radius:8px}
+.mu-capa{width:88px;height:88px;border-radius:12px;font-size:32px}
+.mu-thumb img,.mu-capa img{width:100%;height:100%;object-fit:cover}
+.mu-meta{min-width:0;display:block}
+.mu-meta b,.mu-meta small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mu-meta b{font-size:15px;font-weight:600}
+.mu-meta small{font-size:13px;color:var(--soft);margin-top:2px;font-weight:400}
+.musica .mu-fav{border:0;background:none;color:#e8a84c;font-size:20px;padding:4px}
+.mu-player{background:rgba(255,235,205,.06);border:1px solid rgba(255,225,180,.12);border-radius:18px;padding:18px;min-width:0}
+.mu-agora{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.mu-agora .mu-meta b{font-size:18px}
+.musica input[type=range]{width:100%;accent-color:#e8a84c;box-shadow:none;background:transparent}
+.mu-tempo{display:flex;justify-content:space-between;font-size:12px;color:var(--soft);font-variant-numeric:tabular-nums}
+.mu-controles{display:flex;justify-content:center;gap:10px;margin:10px 0 14px}
+.musica .mu-pp{width:64px;font-size:20px}
+.musica .vol-wrap{display:flex;align-items:center;gap:10px;font-size:13px;margin-bottom:10px}
+.mu-completa{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px;margin-top:12px}
+.mu-completa[hidden]{display:none}
+#mu-embed iframe{display:block;border:0;border-radius:12px;margin-top:12px}
+.mu-fontes{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,225,180,.12)}
+.mu-fontes .row{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:820px){
+  .mu-grade,.mu-fontes{grid-template-columns:minmax(0,1fr)}
+  .mu-player{order:-1}
+  .mu-lista{max-height:420px}
+}
+@media(max-width:600px){
+  section{padding:16px 14px}
+  .mu-busca select{flex:1}
+  .mu-capa{width:68px;height:68px}
+}
+.musica #radio{width:auto;margin:0;min-height:42px;font-size:14px;background:#e8a84c}
+.musica #eq i{background:#e8a84c}
+@media(max-width:600px){
+  #mu-form input{flex:1 1 100%}
+  #mu-form select{flex:1}
+}
+</style>
+</head>
+<body>
+<main>
+  <!-- INÍCIO: HORA -->
+  <section class="hora" data-sec="hora">
+    <p id="ola"></p>
+    <div id="relogio">--:--</div>
+    <div id="data"></div>
+  </section>
+
+  <!-- INÍCIO: CLIMA COMPLETO -->
+  <section data-sec="clima">
+    <div class="clima-topo">
+      <div>
+        <h2 id="clima-cidade" style="margin-bottom:2px">Goiânia, GO</h2>
+        <div class="clima-principal">
+          <div id="temp">--°</div>
+          <div>
+            <p id="clima" style="font-size:18px;font-weight:600">Carregando o clima…</p>
+            <p class="soft" id="extra" style="font-size:13px"></p>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <button id="clima-atualizar" type="button" style="min-height:36px;padding:6px 12px;font-size:13px">↻ Atualizar</button>
+        <button id="clima-trocar-cidade" type="button" style="min-height:36px;padding:6px 12px;font-size:13px">📍 Cidade</button>
+      </div>
+    </div>
+    <div class="clima-stats" id="clima-stats">
+      <div class="clima-stat">Sensação térmica<b id="st-sens">--°</b></div>
+      <div class="clima-stat">Umidade<b id="st-umid">--%</b></div>
+      <div class="clima-stat">Vento<b id="st-vento">-- km/h</b></div>
+      <div class="clima-stat">Índice UV<b id="st-uv">--</b></div>
+      <div class="clima-stat">Nascer do sol<b id="st-nascer">--:--</b></div>
+      <div class="clima-stat">Pôr do sol<b id="st-por">--:--</b></div>
+    </div>
+    <div id="horas">
+      <button id="hant" aria-label="Horas anteriores">‹</button>
+      <div id="rolagem"><p>Carregando as horas…</p></div>
+      <button id="hprox" aria-label="Próximas horas">›</button>
+    </div>
+  </section>
+
+  <!-- INÍCIO: WIDGETS -->
+  <div id="widgets">
+    <button id="wdata"><small id="wsem"></small><b id="wdia"></b><small id="wmes"></small></button>
+    <button id="wradio"><small>Alpha FM</small><b>▶</b><small id="wrtxt">Tocar</small></button>
+    <button id="walarme"><small>Próximo alarme</small><b id="whora">--:--</b><small>Ver alarmes</small></button>
+    <button id="wtar"><small>Tarefas</small><b id="wqtd">0</b><small>pendentes</small></button>
+  </div>
+
+  <!-- INÍCIO: PRÓXIMOS DIAS -->
+  <section class="larga" data-sec="semana">
+    <h2>Próximos 5 dias</h2>
+    <div id="semana">Carregando…</div>
+  </section>
+
+  <!-- MÚSICA -->
+  <section class="larga musica" data-sec="musica">
+    <div class="mu-topo">
+      <h2>Música</h2>
+      <div class="row">
+        <span id="sp-mini-badge" class="cfg-badge warn">Sem conta Spotify</span>
+        <button id="sp-abrir-cfg" type="button" class="mu-btn">Conectar conta</button>
+      </div>
+    </div>
+
+    <form id="mu-form" class="mu-busca" role="search">
+      <input id="mu-q" type="search" placeholder="Música, artista ou álbum" aria-label="Buscar música" enterkeyhint="search" autocomplete="off">
+      <select id="mu-tipo" aria-label="Tipo de busca">
+        <option value="track">Músicas</option>
+        <option value="album">Álbuns</option>
+        <option value="playlist">Playlists</option>
+      </select>
+      <button type="submit" class="mu-btn mu-primario">Buscar</button>
+    </form>
+
+    <div class="mu-chips" id="mu-chips">
+      <button type="button" data-cat="pop brasil">Pop Brasil</button>
+      <button type="button" data-cat="sertanejo">Sertanejo</button>
+      <button type="button" data-cat="mpb">MPB</button>
+      <button type="button" data-cat="rock">Rock</button>
+      <button type="button" data-cat="lofi">Lo-fi</button>
+      <button type="button" data-cat="eletronica">Eletrônica</button>
+      <button type="button" data-cat="favoritos">★ Favoritos</button>
+    </div>
+
+    <div class="mu-grade">
+      <div class="mu-col">
+        <p class="soft mu-info" id="mu-info" role="status">Busque uma música ou escolha um estilo.</p>
+        <ul id="mu-lista" class="mu-lista"></ul>
+      </div>
+
+      <div class="mu-player">
+        <div class="mu-agora">
+          <div class="mu-capa" id="mu-capa" aria-hidden="true">♪</div>
+          <div class="mu-meta">
+            <b id="mu-titulo">Nada tocando</b>
+            <small id="mu-sub">Escolha uma música na lista</small>
+          </div>
+        </div>
+        <input type="range" id="mu-prog" min="0" max="1000" value="0" disabled aria-label="Posição da música">
+        <div class="mu-tempo"><span id="mu-t0">0:00</span><span id="mu-t1">0:00</span></div>
+        <div class="mu-controles">
+          <button type="button" id="mu-ant" class="mu-btn" aria-label="Anterior" disabled>⏮</button>
+          <button type="button" id="mu-pp" class="mu-btn mu-primario mu-pp" aria-label="Tocar ou pausar" disabled>▶</button>
+          <button type="button" id="mu-prox" class="mu-btn" aria-label="Próxima" disabled>⏭</button>
+          <button type="button" id="mparar" class="mu-btn" aria-label="Parar">⏹</button>
+        </div>
+        <div class="vol-wrap">
+          <span>Volume</span>
+          <input type="range" id="vol-player" min="0" max="1" step="0.05" value="0.85" aria-label="Volume">
+          <span id="vol-pct">85%</span>
+        </div>
+        <p class="soft mu-info" id="status" aria-live="polite">Nada tocando.</p>
+        <div id="mu-completa" class="mu-completa" hidden>
+          <span>Ouvir inteira em</span>
+          <button type="button" id="mu-sp" class="mu-btn mu-spotify">Spotify</button>
+          <a id="mu-yt" class="mu-btn" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+        </div>
+        <div id="mu-embed"></div>
+        <div id="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+
+    <div class="mu-fontes">
+      <div class="mu-fonte">
+        <h3>Rádio e sons</h3>
+        <div class="row">
+          <button id="radio" type="button" class="mu-btn mu-primario">Tocar Alpha FM</button>
+          <button id="minhas" type="button" class="mu-btn">Arquivos do aparelho</button>
+          <button id="m1" type="button" class="mu-btn">Melodia calma</button>
+          <button id="m2" type="button" class="mu-btn">Melodia alegre</button>
+        </div>
+        <input type="file" id="arquivos" accept="audio/*" multiple hidden>
+      </div>
+      <form class="mu-fonte" id="mu-link-form">
+        <h3>Tocar por link</h3>
+        <div class="mu-busca">
+          <input id="mu-link" placeholder="Link do YouTube ou Spotify" aria-label="Link do YouTube ou Spotify">
+          <button type="submit" class="mu-btn">Tocar</button>
+          <button type="button" id="mu-link-fav" class="mu-btn" aria-label="Salvar link nos favoritos">★</button>
+        </div>
+      </form>
+    </div>
+    <audio id="player" preload="none"></audio>
+  </section>
+
+  <!-- TEMPO: CALENDÁRIO -->
+  <section data-sec="calendario">
+    <div class="row-between" style="margin-bottom:8px">
+      <h2 id="mes" style="margin:0"></h2>
+      <div class="row">
+        <button id="ant" aria-label="Mês anterior" style="min-height:36px;padding:4px 12px">‹</button>
+        <button id="hoje-btn" style="min-height:36px;padding:4px 12px;font-size:13px">Hoje</button>
+        <button id="prox" aria-label="Próximo mês" style="min-height:36px;padding:4px 12px">›</button>
+      </div>
+    </div>
+    <div id="cal"></div>
+  </section>
+
+  <!-- TEMPO: ALARMES -->
+  <section data-sec="alarmes">
+    <h2>Alarmes</h2>
+    <div class="row" style="margin-bottom:8px">
+      <input type="time" id="novo" aria-label="Horário do alarme">
+      <input id="alarme-rotulo" placeholder="Rótulo (ex.: Remédio, Academia)" style="flex:1;min-width:160px">
+      <button id="add" class="btn-escuro">Adicionar</button>
+    </div>
+    <ul id="lista"></ul>
+    <p class="soft" style="margin-top:10px;font-size:13px">Tocam com o painel aberto. Após recarregar, toque na tela para liberar o som.</p>
+  </section>
+
+  <!-- TEMPO: TEMPORIZADOR -->
+  <section data-sec="timer">
+    <h2>Temporizador &amp; Foco</h2>
+    <div class="grande" id="tempo">00:00</div>
+    <div class="timer-bar"><i id="timer-progresso"></i></div>
+    <div class="row" style="margin-bottom:8px">
+      <button data-min="1">1 min</button>
+      <button data-min="5">5 min</button>
+      <button data-min="15">15 min</button>
+      <button data-min="25">Foco 25</button>
+      <button data-min="50">Foco 50</button>
+    </div>
+    <div class="row">
+      <input type="number" id="timer-custom" min="1" max="240" placeholder="Minutos" style="width:110px;min-height:38px">
+      <button id="timer-iniciar-custom" style="min-height:38px">Iniciar</button>
+      <button data-min="0" class="btn-perigo" style="min-height:38px">Cancelar</button>
+    </div>
+  </section>
+
+  <!-- TEMPO: CRONÔMETRO -->
+  <section data-sec="crono">
+    <h2>Cronômetro com voltas</h2>
+    <div class="grande" id="crono">00:00,0</div>
+    <div class="row">
+      <button id="cini" class="btn-escuro">Iniciar</button>
+      <button id="clap">Volta</button>
+      <button id="czero" class="btn-perigo">Zerar</button>
+    </div>
+    <div class="laps-list" id="laps"></div>
+  </section>
+
+  <!-- TAREFAS -->
+  <section class="larga" id="tarefas" data-sec="tarefas">
+    <div class="row-between">
+      <h2 style="margin:0">Tarefas</h2>
+      <div class="row">
+        <button id="tar-exportar" type="button" style="min-height:34px;padding:4px 12px;font-size:13px">Exportar TXT</button>
+        <button id="tar-limpar-ok" type="button" class="btn-perigo" style="min-height:34px;padding:4px 12px;font-size:13px">Limpar concluídas</button>
+      </div>
+    </div>
+    <div class="tar-stats">
+      <span id="tar-contagem">0 pendentes · 0 concluídas</span>
+      <div class="tar-progress"><i id="tar-barra"></i></div>
+      <span id="tar-pct">0%</span>
+    </div>
+    <div class="row">
+      <input id="tnova" placeholder="O que precisa fazer?" aria-label="Nova tarefa" style="flex:1;min-width:180px">
+      <select id="tprio" aria-label="Prioridade" style="min-height:42px">
+        <option value="media">Média</option>
+        <option value="alta">Alta</option>
+        <option value="baixa">Baixa</option>
+      </select>
+      <button id="tadd" class="btn-escuro">Adicionar</button>
+    </div>
+    <div class="tar-filtros" id="tar-filtros">
+      <button type="button" data-filtro="todas" class="ativa">Todas</button>
+      <button type="button" data-filtro="pendentes">Pendentes</button>
+      <button type="button" data-filtro="concluidas">Concluídas</button>
+      <button type="button" data-filtro="alta">Alta prioridade</button>
+    </div>
+    <ul id="tlista"></ul>
+  </section>
+</main>
+
+<nav>
+  <button data-aba="0" class="ativa"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Início</button>
+  <button data-aba="1"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>Música</button>
+  <button data-aba="2"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Tempo</button>
+  <button data-aba="3"><svg viewBox="0 0 24 24"><path d="M4 7l2 2 3-4M4 17l2 2 3-4M12 7h8M12 17h8"/></svg>Tarefas</button>
+  <button id="dormir"><svg viewBox="0 0 24 24"><path d="M20 14A8 8 0 1 1 10 4a7 7 0 0 0 10 10z"/></svg>Descanso</button>
+  <button id="abrir-ia" type="button"><span>✦</span>IA</button>
+  <button id="abrir-conversas" type="button"><span>☷</span>Conversas</button>
+  <button id="abrir-config" type="button"><span>⚙</span>Ajustes</button>
+</nav>
+
+<button id="mic" hidden>🎙️ Falar com o IBED</button>
+<div id="descanso" aria-label="Relógio de placas. Toque para voltar."><div class="placa" id="ph"></div><div class="placa" id="pm"></div></div>
+<div id="toque" role="alertdialog"><span>⏰ Alarme</span><button id="parar">Parar</button></div>
+
+<!-- CONFIGURAÇÕES MINIMALISTAS E PROFISSIONAIS -->
+<div id="cfg" role="dialog" aria-modal="true" aria-label="Configurações do IBED">
+  <div class="cfg-shell">
+    <div class="cfg-top">
+      <div>
+        <h2>Configurações</h2>
+        <small>Preferências, IA, Spotify e diagnóstico · Salvos localmente neste dispositivo</small>
+      </div>
+      <button id="cfg-topo-fechar" type="button">Fechar</button>
+    </div>
+
+    <aside class="cfg-sidebar" role="tablist">
+      <button class="cfg-tab ativa" data-cfg-tab="personalizacao" role="tab" type="button">Geral</button>
+      <button class="cfg-tab" data-cfg-tab="ia" role="tab" type="button">Inteligência Artificial</button>
+      <button class="cfg-tab" data-cfg-tab="spotify" role="tab" type="button">Spotify</button>
+      <button class="cfg-tab" data-cfg-tab="tarefas" role="tab" type="button">Tarefas</button>
+      <button class="cfg-tab" data-cfg-tab="atualidade" role="tab" type="button">Sistema</button>
+    </aside>
+
+    <div class="cfg-pane-wrap">
+      <!-- GERAL -->
+      <div class="cfg-pane ativa" id="pane-personalizacao" role="tabpanel">
+        <div class="cfg-pane-header">
+          <h3>Geral</h3>
+          <p>Personalize identidade, aparência e widgets do painel inicial.</p>
+        </div>
+        <div class="cfg-group">
+          <h4>Identidade &amp; Clima</h4>
+          <label class="cfg-col">Seu nome
+            <input id="c-nome" placeholder="Como deseja ser chamado">
+          </label>
+          <label class="cfg-col">Cidade do clima
+            <input id="c-cidade" placeholder="Ex.: Goiânia, GO">
+          </label>
+          <label><span>Incluir meu nome na saudação</span><input type="checkbox" id="c-saudar-nome" checked></label>
+        </div>
+        <div class="cfg-group">
+          <h4>Aparência &amp; Tela</h4>
+          <label class="cfg-col">Tema do painel
+            <select id="c-tema">
+              <option value="">Madeira média (padrão)</option>
+              <option value="t-escura">Madeira escura (noturno)</option>
+              <option value="t-clara">Madeira clara (iluminado)</option>
+            </select>
+          </label>
+          <label><span>Ocultar faixa "Próximos 5 dias"</span><input type="checkbox" id="c-dias"></label>
+          <label><span>Manter tela sempre ativa (Wake Lock)</span><input type="checkbox" id="c-wakelock" checked></label>
+        </div>
+        <div class="cfg-group">
+          <h4>Widgets na tela inicial</h4>
+          <label><span>Data e calendário</span><input type="checkbox" id="c-wdata" checked></label>
+          <label><span>Rádio / Música</span><input type="checkbox" id="c-wradio" checked></label>
+          <label><span>Próximo alarme</span><input type="checkbox" id="c-walarme" checked></label>
+          <label><span>Tarefas pendentes</span><input type="checkbox" id="c-wtar" checked></label>
+        </div>
+      </div>
+
+      <!-- IA -->
+      <div class="cfg-pane" id="pane-ia" role="tabpanel">
+        <div class="cfg-pane-header">
+          <h3>Inteligência Artificial</h3>
+          <p>Sua chave, modelo e conversas ficam salvos apenas neste dispositivo.</p>
+        </div>
+        <div class="cfg-group">
+          <h4>Provedor &amp; Chave</h4>
+          <label class="cfg-col">Serviço
+            <select id="c-ia">
+              <option value="openai">OpenAI</option>
+              <option value="gemini">Google Gemini</option>
+              <option value="groq">Groq</option>
+              <option value="openrouter">OpenRouter</option>
+              <option value="anthropic">Anthropic (Claude)</option>
+            </select>
+          </label>
+          <label class="cfg-col">Chave da API (salva localmente no navegador)
+            <input id="c-chave" type="password" autocomplete="off" placeholder="sk-...">
+          </label>
+          <div class="cfg-row">
+            <button id="c-buscar" type="button" class="cfg-btn">Buscar modelos</button>
+            <button id="c-testar" type="button" class="cfg-btn">Testar conexão</button>
+            <button id="c-apagar" type="button" class="cfg-btn">Apagar chave</button>
+          </div>
+          <label class="cfg-col" style="margin-top:8px">Modelo
+            <select id="c-modelo"><option value="">Toque em Buscar modelos</option></select>
+          </label>
+          <label class="cfg-col">Modelo personalizado (opcional)
+            <input id="c-modelo-manual" placeholder="Ex.: gpt-4o-mini">
+          </label>
+        </div>
+        <div class="cfg-group">
+          <h4>Voz &amp; Automação</h4>
+          <label class="cfg-col">Frase de ativação
+            <input id="c-wake" placeholder="E aí, IBED">
+          </label>
+          <label><span>Ouvir continuamente com o painel aberto</span><input type="checkbox" id="c-ouvir"></label>
+          <label><span>Ler respostas em voz alta</span><input type="checkbox" id="c-falar-resp" checked></label>
+          <label><span>Permitir que a IA controle o dashboard</span><input type="checkbox" id="c-ia-acoes" checked></label>
+        </div>
+      </div>
+
+      <!-- SPOTIFY -->
+      <div class="cfg-pane" id="pane-spotify" role="tabpanel">
+        <div class="cfg-pane-header">
+          <h3>Spotify</h3>
+          <p>Gerencie o Embed salvo no dispositivo e a API oficial OAuth com PKCE.</p>
+        </div>
+        <div class="cfg-group">
+          <h4>Conta API (OAuth + PKCE)</h4>
+          <div class="row" style="margin-bottom:8px">
+            <span id="sp-status-badge" class="cfg-badge warn">Desconectado</span>
+            <span id="sp-user-info" class="soft" style="font-size:12px">Conta não conectada</span>
+          </div>
+          <label class="cfg-col">Spotify Client ID
+            <input id="sp-client-id" placeholder="Cole seu Client ID do Spotify Developer Dashboard">
+          </label>
+          <label class="cfg-col">Redirect URI (cadastre no Dashboard do Spotify)
+            <input id="sp-redirect-uri" readonly>
+          </label>
+          <div class="cfg-row">
+            <button id="sp-conectar" type="button" class="cfg-btn cfg-btn-primario">Conectar Spotify</button>
+            <button id="sp-atualizar-lib" type="button" class="cfg-btn">Atualizar biblioteca</button>
+            <button id="sp-desconectar" type="button" class="cfg-btn">Desconectar</button>
+          </div>
+        </div>
+        <div class="cfg-group">
+          <h4>Controle remoto</h4>
+          <p id="sp-now-playing" class="soft" style="font-size:13px;margin-bottom:8px">Nenhuma reprodução consultada.</p>
+          <div class="cfg-row">
+            <button id="sp-prev" type="button" class="cfg-btn">⏮ Anterior</button>
+            <button id="sp-play" type="button" class="cfg-btn">▶ Tocar</button>
+            <button id="sp-pause" type="button" class="cfg-btn">⏸ Pausar</button>
+            <button id="sp-next" type="button" class="cfg-btn">⏭ Próxima</button>
+          </div>
+        </div>
+        <div class="cfg-group">
+          <h4>Biblioteca da conta</h4>
+          <div id="sp-biblioteca" class="cfg-list">
+            <p class="soft" style="font-size:13px">Conecte sua conta para listar playlists e músicas.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAREFAS -->
+      <div class="cfg-pane" id="pane-tarefas" role="tabpanel">
+        <div class="cfg-pane-header">
+          <h3>Tarefas</h3>
+          <p>Ajuste como sua lista é exibida e organizada.</p>
+        </div>
+        <div class="cfg-group">
+          <h4>Organização</h4>
+          <label><span>Mostrar pendentes antes das concluídas</span><input type="checkbox" id="t-pendentes-topo"></label>
+          <label><span>Adicionar novas tarefas no topo</span><input type="checkbox" id="t-add-topo"></label>
+          <label><span>Ocultar tarefas concluídas</span><input type="checkbox" id="t-ocultar-ok"></label>
+          <label><span>Confirmar antes de apagar uma tarefa</span><input type="checkbox" id="t-confirmar-apagar"></label>
+        </div>
+        <div class="cfg-group">
+          <h4>Resumo</h4>
+          <p id="t-resumo-cfg" class="soft" style="font-size:13px;margin-bottom:8px"></p>
+          <div class="cfg-row">
+            <button id="t-limpar-ok" type="button" class="cfg-btn">Limpar concluídas</button>
+            <button id="t-ir-aba" type="button" class="cfg-btn cfg-btn-primario">Abrir aba Tarefas</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SISTEMA -->
+      <div class="cfg-pane" id="pane-atualidade" role="tabpanel">
+        <div class="cfg-pane-header">
+          <h3>Sistema</h3>
+          <p>Diagnóstico, backup local e intervalo de atualização.</p>
+        </div>
+        <div class="cfg-group">
+          <h4>Atualização do clima</h4>
+          <label class="cfg-col">Intervalo automático
+            <select id="c-clima-intervalo">
+              <option value="15">A cada 15 minutos</option>
+              <option value="5">A cada 5 minutos</option>
+              <option value="30">A cada 30 minutos</option>
+              <option value="60">A cada 60 minutos</option>
+            </select>
+          </label>
+          <div class="cfg-row">
+            <button id="sys-atualizar-clima" type="button" class="cfg-btn">Atualizar clima</button>
+            <button id="sys-recarregar" type="button" class="cfg-btn">Recarregar painel</button>
+          </div>
+        </div>
+        <div class="cfg-group">
+          <h4>Status dos recursos</h4>
+          <div id="sys-status-lista" class="cfg-list"></div>
+        </div>
+        <div class="cfg-group">
+          <h4>Informações técnicas</h4>
+          <div id="sys-info-tec" class="soft" style="font-size:12px;line-height:1.6"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cfg-footer">
+      <p id="c-aviso" aria-live="polite">Todas as configurações, conversas e temas ficam salvos neste dispositivo.</p>
+      <div class="cfg-actions-right">
+        <button id="c-salvar" type="button" class="cfg-btn cfg-btn-primario">Salvar alterações</button>
+        <button id="c-fechar" type="button" class="cfg-btn">Fechar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- IA -->
+<div id="ia-painel" class="ibed-overlay" role="dialog" aria-label="Assistente IBED">
+  <div class="ibed-window">
+    <header>
+      <div>
+        <h2>Assistente IBED</h2>
+        <p id="ia-subtitulo">Conversas salvas neste dispositivo</p>
+      </div>
+      <button id="ia-fechar" aria-label="Fechar">✕</button>
+    </header>
+    <div id="ia-mensagens" aria-live="polite"><p class="ibed-boasvindas">Olá! Posso ajudar com tarefas, alarmes, temporizadores, música e dúvidas.</p></div>
+    <form id="ia-form">
+      <input id="ia-texto" placeholder="Escreva sua mensagem ou comando..." autocomplete="off">
+      <button type="submit">Enviar</button>
+    </form>
+    <p class="ibed-hint">As conversas e a configuração da IA permanecem salvas no armazenamento local do dispositivo.</p>
+  </div>
+</div>
+
+<!-- CONVERSAS -->
+<div id="conversas-painel" class="ibed-overlay" role="dialog" aria-label="Conversas salvas">
+  <div class="ibed-window">
+    <header>
+      <div>
+        <h2>Conversas salvas</h2>
+        <p>Histórico persistido localmente neste dispositivo</p>
+      </div>
+      <button id="conv-fechar" aria-label="Fechar">✕</button>
+    </header>
+    <div class="ibed-actions">
+      <button id="conv-nova">＋ Nova conversa</button>
+    </div>
+    <div id="conv-lista"></div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+/* ==================== ARMAZENAMENTO LOCAL ==================== */
+function lerLS(chave, padrao) {
+  try {
+    const v = localStorage.getItem(chave);
+    return v ? JSON.parse(v) : padrao;
+  } catch (e) { return padrao; }
+}
+function gravarLS(chave, valor) {
+  try { localStorage.setItem(chave, JSON.stringify(valor)); } catch (e) {}
+}
+
+/* ==================== RELÓGIO & CALENDÁRIO ==================== */
+let alarmes = lerLS('alarmes', []);
+let ultimo = '', diaAtual = '', audio, bipe;
+
+function calendario(d) {
+  const hoje = new Date();
+  $('mes').textContent = d.toLocaleDateString('pt-BR', {month:'long', year:'numeric'});
+  const ini = new Date(d.getFullYear(), d.getMonth(), 1).getDay();
+  const fim = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+  const mesmoMes = d.getMonth() === hoje.getMonth() && d.getFullYear() === hoje.getFullYear();
+  let h = [...'DSTQQSS'].map(x => `<span class="soft">${x}</span>`).join('') + '<span></span>'.repeat(ini);
+  for (let i = 1; i <= fim; i++) {
+    h += `<span class="${mesmoMes && i === hoje.getDate() ? 'hoje' : ''}">${i}</span>`;
+  }
+  $('cal').innerHTML = h;
+}
+
+function tique() {
+  const d = new Date();
+  const hm = d.toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'});
+  $('relogio').textContent = hm;
+  if (d.toDateString() !== diaAtual) {
+    diaAtual = d.toDateString();
+    $('data').textContent = d.toLocaleDateString('pt-BR', {weekday:'long', day:'numeric', month:'long'});
+    calendario(d);
+  }
+  if (hm !== ultimo) {
+    ultimo = hm;
+    const hit = alarmes.find(a => (typeof a === 'string' ? a : a.hora) === hm);
+    if (hit) tocar(typeof hit === 'string' ? 'Alarme' : (hit.rotulo || 'Alarme'));
+  }
+}
+
+function liberarSom() {
+  audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+  if (audio.state !== 'running') audio.resume();
+}
+function apito() {
+  liberarSom();
+  const o = audio.createOscillator();
+  o.frequency.value = 880;
+  o.connect(audio.destination);
+  o.start(); o.stop(audio.currentTime + .35);
+}
+function tocar(msg = 'Alarme') {
+  $('descanso').classList.remove('on');
+  try { parar(); } catch (e) {}
+  $('toque').querySelector('span').textContent = '⏰ ' + msg;
+  $('toque').style.display = 'flex';
+  clearInterval(bipe); apito(); bipe = setInterval(apito, 900);
+}
+$('parar').onclick = () => { clearInterval(bipe); $('toque').style.display = 'none'; };
+
+/* ==================== ALARMES ==================== */
+function normalizarAlarmes() {
+  alarmes = alarmes.map(a => typeof a === 'string' ? {hora: a, rotulo: ''} : a);
+  alarmes.sort((a, b) => a.hora.localeCompare(b.hora));
+}
+normalizarAlarmes();
+
+function listar() {
+  normalizarAlarmes();
+  if (!alarmes.length) {
+    $('lista').innerHTML = '<li class="soft" style="font-size:14px;border:0">Nenhum alarme configurado.</li>';
+  } else {
+    $('lista').innerHTML = alarmes.map((a, i) => `
+      <li>
+        <div class="alarme-meta"><b>${a.hora}</b>${a.rotulo ? `<small>${a.rotulo}</small>` : ''}</div>
+        <button data-i="${i}" class="btn-perigo" style="min-height:34px;padding:4px 12px;font-size:13px">Apagar</button>
+      </li>
+    `).join('');
+  }
+  gravarLS('alarmes', alarmes);
+}
+$('add').onclick = () => {
+  const v = $('novo').value;
+  const rotulo = $('alarme-rotulo').value.trim();
+  if (v && !alarmes.some(a => a.hora === v)) {
+    alarmes.push({hora: v, rotulo});
+    $('alarme-rotulo').value = '';
+    listar();
+  }
+};
+$('lista').onclick = e => {
+  if (e.target.dataset.i !== undefined) {
+    alarmes.splice(+e.target.dataset.i, 1);
+    listar();
+  }
+};
+
+/* ==================== CLIMA COMPLETO ==================== */
+const NUVEM = (c, x, y) => `<path transform="translate(${x} ${y})" fill="${c}" d="M6 16a5 5 0 0 1 1-10 7 7 0 0 1 13 1 4.5 4.5 0 0 1-1 9z"/>`;
+const SOL = '<circle cx="17" cy="17" r="7" fill="#f5a623"/><path stroke="#f5a623" stroke-width="2.5" stroke-linecap="round" d="M17 3v3M17 28v3M3 17h3M28 17h3M7 7l2 2M25 25l2 2M7 27l2-2M25 9l2-2"/>';
+const LUA = '<path fill="#5b6c9d" d="M24 23A11 11 0 0 1 15 6a11 11 0 1 0 13 16z"/>';
+function icone(c, dia) {
+  const astro = dia ? SOL : LUA;
+  if (c >= 51) return NUVEM('#718096', 5, 5) + '<path stroke="#0a84ff" stroke-width="2.5" stroke-linecap="round" d="M13 25l-2 5M20 25l-2 5M27 25l-2 5"/>';
+  if (c === 3 || c === 45 || c === 48) return NUVEM('#718096', 5, 8);
+  if (c > 0) return astro + NUVEM('#718096', 11, 14);
+  return astro;
+}
+function desenharHoras(h) {
+  let agora = 0;
+  h.time.forEach((t, i) => { if (new Date(t).getTime() <= Date.now()) agora = i; });
+  const ini = Math.max(0, agora - 2), L = 100, n = Math.min(27, h.time.length - ini);
+  const temps = h.temperature_2m.slice(ini, ini + n).map(Math.round);
+  const min = Math.min(...temps), faixa = Math.max(1, Math.max(...temps) - min);
+  const pos = temps.map((t, i) => [i * L + L / 2, 148 - (t - min) / faixa * 26]);
+  const atual = agora - ini;
+  const linha = (a, b, extra) => `<polyline fill="none" stroke="#d92d20" stroke-width="3.5" ${extra} points="${pos.slice(a, b).join(' ')}"/>`;
+  let g = `<rect x="${atual * L + 6}" y="2" width="${L - 12}" height="160" rx="16" fill="rgba(0,0,0,.07)"/>`;
+  g += linha(0, atual + 1, 'stroke-dasharray="8 6" opacity=".55"') + linha(atual, n, '');
+  pos.forEach(([x, y], i) => {
+    const k = ini + i;
+    const hora = i === atual ? 'Agora' : h.time[k].slice(11, 13) + 'h';
+    g += `<g text-anchor="middle" fill="#1c1c1e" opacity="${i < atual ? .5 : 1}"><text x="${x}" y="26" font-size="16" font-weight="${i === atual ? 700 : 500}">${hora}</text><svg x="${x - 18}" y="40" width="36" height="36" viewBox="0 0 34 34">${icone(h.weather_code[k], h.is_day[k])}</svg><text x="${x}" y="105" font-size="22">${temps[i]}°</text><circle cx="${x}" cy="${y}" r="${i === atual ? 9 : 6}" fill="#d92d20"/></g>`;
+  });
+  $('rolagem').innerHTML = `<svg width="${n * L}" height="164" role="img">${g}</svg>`;
+  $('rolagem').scrollLeft = 0;
+}
+
+let CLIMA_URL = 'https://api.open-meteo.com/v1/forecast?latitude=-16.6869&longitude=-49.2648&hourly=temperature_2m,weather_code,is_day&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max,sunrise,sunset&timezone=America%2FSao_Paulo&forecast_days=5';
+let repetir;
+async function clima() {
+  clearTimeout(repetir);
+  try {
+    const r = await fetch(CLIMA_URL, {cache: 'no-store'});
+    if (!r.ok) throw new Error('erro ' + r.status);
+    const j = await r.json(), cur = j.current, dia = j.daily, cw = cur.weather_code;
+    $('temp').textContent = Math.round(cur.temperature_2m) + '°';
+    $('clima').textContent = cw === 0 ? 'Céu limpo' : cw <= 3 ? 'Parcialmente nublado' : cw <= 48 ? 'Neblina' : cw <= 67 ? 'Chuva' : cw <= 82 ? 'Pancadas de chuva' : 'Tempestade';
+    $('extra').textContent = `Máx. ${Math.round(dia.temperature_2m_max[0])}° · Mín. ${Math.round(dia.temperature_2m_min[0])}° · Chuva ${dia.precipitation_probability_max[0]}%`;
+    $('st-sens').textContent = Math.round(cur.apparent_temperature) + '°';
+    $('st-umid').textContent = cur.relative_humidity_2m + '%';
+    $('st-vento').textContent = Math.round(cur.wind_speed_10m) + ' km/h';
+    $('st-uv').textContent = dia.uv_index_max ? Math.round(dia.uv_index_max[0]) : '--';
+    $('st-nascer').textContent = dia.sunrise ? dia.sunrise[0].slice(11, 16) : '--:--';
+    $('st-por').textContent = dia.sunset ? dia.sunset[0].slice(11, 16) : '--:--';
+    desenharHoras(j.hourly);
+    $('semana').innerHTML = dia.time.map((t, i) => `
+      <div class="dia-card">
+        <b>${new Date(t + 'T12:00').toLocaleDateString('pt-BR', {weekday:'short'})}</b>
+        <p style="font-size:28px;font-weight:600;margin:4px 0">${Math.round(dia.temperature_2m_max[i])}°</p>
+        <p class="soft">${Math.round(dia.temperature_2m_min[i])}°</p>
+        <p class="soft" style="font-size:12px;margin-top:4px">Chuva ${dia.precipitation_probability_max[i]}%</p>
+      </div>
+    `).join('');
+  } catch (e) {
+    $('clima').textContent = 'Sem clima agora.';
+    repetir = setTimeout(clima, 30000);
+  }
+}
+$('clima-atualizar').onclick = () => clima();
+$('clima-trocar-cidade').onclick = () => { abrirCfg(); selecionarAbaCfg('personalizacao'); $('c-cidade').focus(); };
+
+/* ==================== WAKE LOCK ==================== */
+let wakeLockAtivo = null, autoTelaAtiva = true;
+async function manterTela() {
+  if (!autoTelaAtiva || !('wakeLock' in navigator)) return;
+  try {
+    if (!wakeLockAtivo || wakeLockAtivo.released) wakeLockAtivo = await navigator.wakeLock.request('screen');
+  } catch (e) {}
+}
+document.addEventListener('pointerdown', () => { liberarSom(); manterTela(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { manterTela(); clima(); } });
+
+/* ==================== MÚSICA: UM ÚNICO CONTROLE DE REPRODUÇÃO ==================== */
+/* Regra: antes de qualquer fonte começar, parar() encerra todas as outras. */
+const player = $('player');
+const LINKS = ['RADIO_ALPHAFM.mp3', 'RADIO_ALPHAFM_ADP.aac?dist=site-alphafm', 'RADIO_ALPHAFMAAC.aac'].map(x => 'https://playerservices.streamtheworld.com/api/livestream-redirect/' + x);
+let modo = '', sessao = 0, tentativa = 0, espera, melodia, remoto = false;
+let fila = [], faixa = -1, itens = [], buscaId = 0, atual = null;
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, x => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const mmss = s => Number.isFinite(s) ? Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0') : 'ao vivo';
+const dizer = t => { $('status').textContent = t; };
+const info = t => { $('mu-info').textContent = t; };
+
+const volSalvo = Number(lerLS('ibed_volume', 0.85));
+player.volume = volSalvo >= 0 && volSalvo <= 1 ? volSalvo : 0.85;
+$('vol-player').value = player.volume;
+$('vol-pct').textContent = Math.round(player.volume * 100) + '%';
+$('vol-player').oninput = e => {
+  player.volume = Number(e.target.value);
+  $('vol-pct').textContent = Math.round(player.volume * 100) + '%';
+  gravarLS('ibed_volume', player.volume);
+};
+
+function mostrarAgora(titulo, sub, capa) {
+  $('mu-titulo').textContent = titulo;
+  $('mu-sub').textContent = sub;
+  $('mu-capa').innerHTML = capa ? `<img src="${esc(capa)}" alt="">` : '♪';
+}
+function atualizarControles() {
+  const temAudio = !!player.getAttribute('src');
+  const navega = (modo === 'previa' || modo === 'arquivos') && fila.length > 1;
+  $('mu-pp').disabled = !temAudio;
+  $('mu-pp').textContent = temAudio && !player.paused ? '⏸' : '▶';
+  $('mu-ant').disabled = $('mu-prox').disabled = !navega;
+  $('radio').textContent = modo === 'radio' ? 'Parar Alpha FM' : 'Tocar Alpha FM';
+  document.querySelectorAll('#mu-lista li').forEach(li => li.classList.toggle('atual', !!atual && li.dataset.id === atual.id));
+}
+function parar() {
+  sessao++;
+  modo = '';
+  clearInterval(melodia);
+  clearTimeout(espera);
+  player.pause(); player.removeAttribute('src'); player.load();
+  $('mu-embed').innerHTML = '';               // remover o iframe é o que garante o silêncio do embed
+  if (remoto) { remoto = false; spotifyApi('/me/player/pause', 'PUT').catch(() => {}); }
+  $('mu-prog').value = 0; $('mu-prog').disabled = true;
+  $('mu-t0').textContent = $('mu-t1').textContent = '0:00';
+  $('mu-completa').hidden = true;
+  atual = null;
+  mostrarAgora('Nada tocando', 'Escolha uma música na lista', '');
+  dizer('Nada tocando.');
+  atualizarControles();
+}
+$('mparar').onclick = parar;
+
+/* Toca no <audio>. A "sessão" impede que uma resposta atrasada altere a faixa nova. */
+function tocarSrc(src, nome) {
+  const s = sessao;
+  player.src = src;
+  dizer('Carregando ' + nome + '…');
+  player.play().then(() => { if (s === sessao) dizer('Tocando: ' + nome); })
+    .catch(e => {
+      if (s !== sessao || e.name === 'AbortError') return;
+      if (e.name === 'NotAllowedError') dizer('O navegador bloqueou o início automático. Toque em ▶.');
+    });
+}
+
+/* ---------- Faixas da lista e arquivos locais ---------- */
+function tocarDaFila(i, tentouDeNovo = false) {
+  const lista = fila, it = lista[(i + lista.length) % lista.length];
+  const local = !!it.local;
+  parar();
+  fila = lista; faixa = (i + lista.length) % lista.length; atual = it;
+  modo = local ? 'arquivos' : 'previa';
+  it.tentou = tentouDeNovo;
+  mostrarAgora(it.titulo, local ? 'Arquivo do aparelho' : `${it.artista} (prévia de 30 s)`, it.capa);
+  if (!local) mostrarCompleta(it);
+  tocarSrc(local ? it.url : it.previa, it.titulo);
+  atualizarControles();
+}
+function mostrarCompleta(it) {
+  const q = encodeURIComponent(`${it.titulo} ${it.artista}`);
+  $('mu-completa').hidden = false;
+  $('mu-yt').href = 'https://www.youtube.com/results?search_query=' + q;
+  $('mu-yt').onclick = () => player.pause();
+  $('mu-sp').onclick = () => {
+    if (lerSpotify(it.url)) return abrirSpotify(it.url, it.titulo, it.artista, it.capa);
+    player.pause();
+    window.open('https://open.spotify.com/search/' + q, '_blank', 'noopener');
+  };
+}
+
+/* ---------- Spotify e YouTube incorporados ---------- */
+function lerSpotify(u) {
+  const m = String(u || '').match(/(?:open\.spotify\.com\/(?:intl-[a-zA-Z-]+\/)?(?:embed\/)?|^spotify:)(track|album|playlist|episode|show)[\/:]([a-zA-Z0-9]+)/);
+  return m ? {tipo: m[1], id: m[2]} : null;
+}
+function lerYouTube(u) {
+  try {
+    const x = new URL(u), h = x.hostname.replace(/^(www|m|music)\./, '');
+    let v = null;
+    if (h === 'youtu.be') v = x.pathname.slice(1);
+    else if (h === 'youtube.com') v = x.searchParams.get('v') || (x.pathname.match(/^\/(?:shorts|embed|live)\/([\w-]+)/) || [])[1];
+    const lista = h === 'youtube.com' ? x.searchParams.get('list') : null;
+    if (v && /^[\w-]{11}$/.test(v)) return {v};
+    if (lista && /^[\w-]+$/.test(lista)) return {lista};
+  } catch (e) {}
+  return null;
+}
+function montarIframe(src, altura, titulo) {
+  const f = document.createElement('iframe');
+  f.src = src; f.height = altura; f.width = '100%'; f.title = titulo;
+  f.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+  f.referrerPolicy = 'strict-origin-when-cross-origin';
+  $('mu-embed').replaceChildren(f);
+}
+function abrirSpotify(url, titulo = 'Spotify', artista = '', capa = '') {
+  const sp = lerSpotify(url);
+  if (!sp) return window.open(url, '_blank', 'noopener');
+  parar();
+  modo = 'spotify';
+  mostrarAgora(titulo, artista || 'Player do Spotify', capa);
+  montarIframe(`https://open.spotify.com/embed/${sp.tipo}/${sp.id}?utm_source=generator&theme=0`, sp.tipo === 'track' ? 152 : 352, 'Player do Spotify');
+  dizer('Toque no ▶ dentro do player do Spotify. Sem login no Spotify, pode tocar só um trecho.');
+}
+function abrirYouTube(url, titulo = 'Vídeo do YouTube') {
+  const yt = lerYouTube(url);
+  if (!yt) return;
+  if (location.protocol === 'file:') {
+    window.open(url, '_blank', 'noopener');
+    return info('Com o painel aberto como arquivo, o YouTube não toca aqui dentro. Abri em outra aba.');
+  }
+  parar();
+  modo = 'youtube';
+  mostrarAgora(titulo, 'YouTube', '');
+  montarIframe('https://www.youtube-nocookie.com/embed/' + (yt.v ? `${yt.v}?autoplay=1` : `videoseries?list=${yt.lista}&autoplay=1`), 220, 'Player do YouTube');
+  dizer('Use os controles e o volume do próprio vídeo.');
+}
+function abrirLink(url, titulo) {
+  if (lerSpotify(url)) abrirSpotify(url, titulo);
+  else if (lerYouTube(url)) abrirYouTube(url, titulo);
+  else return false;
+  return true;
+}
+
+/* ---------- Rádio ---------- */
+function falhaRadio() {
+  if (modo !== 'radio') return;
+  if (++tentativa < LINKS.length) return tentarRadio();
+  parar();
+  dizer('Alpha FM não respondeu. Confira a internet e tente de novo.');
+}
+function tentarRadio() {
+  clearTimeout(espera);
+  dizer('Conectando à Alpha FM…');
+  player.src = LINKS[tentativa];
+  espera = setTimeout(falhaRadio, 9000);
+  player.play().catch(e => { if (e.name === 'NotAllowedError') { parar(); dizer('Toque de novo para ouvir a rádio.'); } });
+}
+$('radio').onclick = () => {
+  const ligada = modo === 'radio';
+  parar();
+  if (ligada) return;
+  modo = 'radio'; tentativa = 0;
+  mostrarAgora('Alpha FM', 'Rádio ao vivo', '');
+  tentarRadio(); atualizarControles();
+};
+
+/* ---------- Eventos do <audio> ---------- */
+player.onplaying = () => {
+  clearTimeout(espera);
+  if (modo === 'radio') dizer('Tocando: Alpha FM');
+  else if (atual) dizer('Tocando: ' + atual.titulo);
+  atualizarControles();
+};
+player.onpause = () => {
+  if ((modo === 'previa' || modo === 'arquivos') && !player.ended) dizer('Pausado.');
+  atualizarControles();
+};
+player.onerror = async () => {
+  if (!player.getAttribute('src')) return;
+  if (modo === 'radio') return falhaRadio();
+  if (modo === 'previa' && atual && !atual.tentou) {          // links de prévia salvos podem expirar
+    const s = sessao, it = atual;
+    const novo = (await buscarPublico(`${it.titulo} ${it.artista}`, 'track').catch(() => []))[0];
+    if (s !== sessao) return;
+    if (novo?.previa) { fila[faixa] = {...it, previa: novo.previa}; return tocarDaFila(faixa, true); }
+  }
+  dizer('Não consegui tocar este áudio. Escolha outro ou use os botões Spotify/YouTube.');
+};
+player.onended = () => {
+  if ((modo === 'previa' || modo === 'arquivos') && faixa + 1 < fila.length) return tocarDaFila(faixa + 1);
+  if (modo === 'previa') dizer('Fim da prévia.');
+  if (modo === 'arquivos') tocarDaFila(0);
+};
+player.ontimeupdate = () => {
+  const d = player.duration, t = player.currentTime;
+  $('mu-t0').textContent = mmss(t);
+  $('mu-t1').textContent = player.getAttribute('src') ? mmss(d) : '0:00';
+  $('mu-prog').disabled = !(Number.isFinite(d) && d > 0);
+  $('mu-prog').value = Number.isFinite(d) && d > 0 ? t / d * 1000 : 0;
+};
+$('mu-prog').oninput = e => { if (Number.isFinite(player.duration)) player.currentTime = e.target.value / 1000 * player.duration; };
+$('mu-pp').onclick = () => player.paused ? player.play().catch(() => dizer('Não foi possível continuar. Escolha a faixa de novo.')) : player.pause();
+$('mu-ant').onclick = () => tocarDaFila(faixa - 1);
+$('mu-prox').onclick = () => tocarDaFila(faixa + 1);
+
+/* ---------- Melodias e arquivos ---------- */
+function nota(f) {
+  const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
+  o.frequency.value = f;
+  g.gain.setValueAtTime(.001, t);
+  g.gain.exponentialRampToValueAtTime(Math.max(.001, .18 * player.volume), t + .05);
+  g.gain.exponentialRampToValueAtTime(.001, t + 1.4);
+  o.connect(g).connect(audio.destination);
+  o.start(); o.stop(t + 1.5);
+}
+function tocarMelodia(notas, ms, nome) {
+  parar(); liberarSom();
+  let i = 0;
+  melodia = setInterval(() => nota(notas[i++ % notas.length]), ms);
+  modo = nome;
+  mostrarAgora(nome, 'Som do painel', '');
+  dizer('Tocando: ' + nome);
+}
+$('m1').onclick = () => modo === 'Melodia calma' ? parar() : tocarMelodia([262,330,392,494,440,392,330,294], 900, 'Melodia calma');
+$('m2').onclick = () => modo === 'Melodia alegre' ? parar() : tocarMelodia([392,440,523,587,659,587,523,440], 380, 'Melodia alegre');
+let urlsLocais = [];
+$('minhas').onclick = () => $('arquivos').click();
+$('arquivos').onchange = e => {
+  if (!e.target.files.length) return;
+  parar();
+  urlsLocais.forEach(u => URL.revokeObjectURL(u));
+  fila = [...e.target.files].map((f, i) => ({id: 'local-' + i, titulo: f.name, url: URL.createObjectURL(f), local: true}));
+  urlsLocais = fila.map(f => f.url);
+  e.target.value = '';
+  tocarDaFila(0);
+};
+
+/* ---------- Busca: Spotify (se conectado) → iTunes → Deezer ---------- */
+function comPrazo(url, ms = 7000) {
+  const ac = new AbortController(), t = setTimeout(() => ac.abort(), ms);
+  return fetch(url, {signal: ac.signal}).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).finally(() => clearTimeout(t));
+}
+function jsonp(url, ms = 7000) {
+  return new Promise((ok, erro) => {
+    const nome = 'ibedcb' + Date.now() + Math.floor(Math.random() * 1e6), s = document.createElement('script');
+    const fim = () => { clearTimeout(t); s.remove(); delete window[nome]; };
+    const t = setTimeout(() => { fim(); erro(new Error('tempo esgotado')); }, ms);
+    window[nome] = dados => { fim(); ok(dados); };
+    s.onerror = () => { fim(); erro(new Error('falha de rede')); };
+    s.src = url + '&callback=' + nome;
+    document.head.appendChild(s);
+  });
+}
+async function buscarItunes(q, tipo) {
+  const url = `https://itunes.apple.com/search?term=${encodeURIComponent(q)}&country=BR&media=music&entity=${tipo === 'album' ? 'album' : 'song'}&limit=25`;
+  const j = await comPrazo(url).catch(() => jsonp(url));
+  return (j.results || []).map(x => ({
+    id: 'it-' + (x.trackId || x.collectionId), titulo: x.trackName || x.collectionName, artista: x.artistName || '',
+    capa: (x.artworkUrl100 || '').replace('100x100', '300x300'), previa: x.previewUrl || '', url: '', fonte: 'iTunes'
+  }));
+}
+async function buscarDeezer(q, tipo) {
+  const album = tipo === 'album';
+  const j = await jsonp(`https://api.deezer.com/search${album ? '/album' : ''}?q=${encodeURIComponent(q)}&limit=25&output=jsonp`);
+  if (j.error) throw new Error(j.error.message);
+  return (j.data || []).map(x => ({
+    id: 'dz-' + x.id, titulo: x.title, artista: x.artist?.name || '',
+    capa: (album ? x.cover_medium : x.album?.cover_medium) || '', previa: x.preview || '', url: '', fonte: 'Deezer'
+  }));
+}
+async function buscarPublico(q, tipo) {
+  let respondeu = false;
+  for (const fonte of [buscarItunes, buscarDeezer]) {
+    try { const r = await fonte(q, tipo); respondeu = true; if (r.length) return r; } catch (e) { console.warn(e); }
+  }
+  if (!respondeu) throw new Error('sem resposta');
+  return [];
+}
+async function buscarSpotify(q, tipo) {
+  // O Spotify limita cada busca a 10 resultados; pedir mais retorna erro.
+  const data = await spotifyApi(`/search?q=${encodeURIComponent(q)}&type=${tipo}&limit=10`);
+  return (data[tipo + 's']?.items || []).filter(Boolean).map(x => ({
+    id: 'sp-' + x.id, titulo: x.name,
+    artista: (x.artists || []).map(a => a.name).join(', ') || x.owner?.display_name || '',
+    capa: (x.album?.images || x.images || [])[0]?.url || '',
+    previa: '', url: x.external_urls?.spotify || '', fonte: 'Spotify'
+  }));
+}
+async function buscar(termo, tipo = 'track') {
+  const q = (termo || '').trim();
+  if (!q) return info('Digite o nome de uma música ou artista.');
+  const id = ++buscaId;
+  info('Buscando…');
+  $('mu-lista').setAttribute('aria-busy', 'true');
+  let lista = [], nota = '', falhou = false;
+  if (c.spotify?.tokens?.access_token) {
+    try { lista = await buscarSpotify(q, tipo); }
+    catch (e) { nota = ` Spotify falhou (${e.message}).`; }
+  }
+  if (!lista.length && tipo !== 'playlist') {
+    try { lista = await buscarPublico(q, tipo); } catch (e) { falhou = true; }
+  }
+  if (id !== buscaId) return;                 // chegou uma busca mais nova
+  $('mu-lista').removeAttribute('aria-busy');
+  if (lista.length) {
+    mostrarLista(lista);
+    info(`${lista.length} resultados de “${q}” via ${lista[0].fonte}.${nota}`);
+  } else {
+    mostrarLista([]);
+    info(tipo === 'playlist' && !c.spotify?.tokens?.access_token ? 'Buscar playlists exige conectar a conta Spotify. Você também pode colar o link de uma playlist abaixo.'
+      : falhou ? 'Não consegui falar com os serviços de música. Confira a internet e toque em Buscar de novo.' + nota
+      : `Nada encontrado para “${q}”. Tente só o nome do artista.` + nota);
+  }
+}
+
+/* ---------- Lista e favoritos ---------- */
+const spDados = lerLS('ibed_spotify_embed', {});
+let favoritos = (Array.isArray(spDados.favoritos) ? spDados.favoritos : []).map((f, i) => ({
+  id: f.id || 'fav-' + Date.now() + '-' + i, titulo: f.titulo, artista: f.artista || '', capa: f.capa || '', previa: f.previa || '', url: f.url || ''
+}));
+const chave = x => x.url || `${x.titulo}|${x.artista}`;
+const ehFav = x => favoritos.some(f => chave(f) === chave(x));
+const salvarFavoritos = () => gravarLS('ibed_spotify_embed', {favoritos});
+
+function mostrarLista(lista) {
+  itens = lista;
+  $('mu-lista').innerHTML = lista.map((x, i) => `
+    <li data-id="${esc(x.id)}">
+      <button type="button" class="mu-faixa" data-i="${i}">
+        <span class="mu-thumb">${x.capa ? `<img src="${esc(x.capa)}" alt="" loading="lazy">` : '♪'}</span>
+        <span class="mu-meta"><b>${esc(x.titulo)}</b><small>${esc(x.artista || 'Link salvo')}</small></span>
+      </button>
+      <button type="button" class="mu-btn mu-fav" data-fav="${i}" aria-pressed="${ehFav(x)}" aria-label="Favoritar">${ehFav(x) ? '★' : '☆'}</button>
+    </li>`).join('');
+  atualizarControles();
+}
+$('mu-lista').onclick = e => {
+  const f = e.target.closest('[data-fav]'), t = e.target.closest('[data-i]');
+  if (f) {
+    const x = itens[f.dataset.fav];
+    favoritos = ehFav(x) ? favoritos.filter(y => chave(y) !== chave(x)) : [x, ...favoritos];
+    salvarFavoritos();
+    f.textContent = ehFav(x) ? '★' : '☆';
+    f.setAttribute('aria-pressed', ehFav(x));
+    return;
+  }
+  if (!t) return;
+  const x = itens[t.dataset.i];
+  if (x.previa) {
+    const tocaveis = itens.filter(y => y.previa);
+    fila = tocaveis;
+    return tocarDaFila(tocaveis.indexOf(x));
+  }
+  if (x.url && abrirLink(x.url, x.titulo)) return;
+  parar(); atual = x;
+  mostrarAgora(x.titulo, x.artista || 'Sem prévia', x.capa);
+  mostrarCompleta(x);
+  dizer('Esta faixa não tem prévia. Ouça inteira pelos botões abaixo.');
+};
+function marcarChip(b) { document.querySelectorAll('#mu-chips button').forEach(x => x.classList.toggle('ativa', x === b)); }
+document.querySelectorAll('#mu-chips button').forEach(b => b.onclick = () => {
+  marcarChip(b);
+  if (b.dataset.cat === 'favoritos') {
+    buscaId++;
+    $('mu-lista').removeAttribute('aria-busy');
+    mostrarLista(favoritos);
+    return info(favoritos.length ? 'Seus favoritos, salvos neste aparelho.' : 'Nenhum favorito ainda. Toque em ☆ ao lado de uma música.');
+  }
+  $('mu-q').value = '';
+  buscar(b.dataset.cat, 'track');
+});
+$('mu-form').onsubmit = e => { e.preventDefault(); marcarChip(null); $('mu-q').blur(); buscar($('mu-q').value, $('mu-tipo').value); };
+
+$('mu-link-form').onsubmit = e => {
+  e.preventDefault();
+  if (!abrirLink($('mu-link').value.trim())) dizer('Link não reconhecido. Cole um link do YouTube ou do Spotify.');
+};
+$('mu-link-fav').onclick = () => {
+  const url = $('mu-link').value.trim();
+  if (!lerSpotify(url) && !lerYouTube(url)) return dizer('Cole um link do YouTube ou do Spotify antes de salvar.');
+  const titulo = prompt('Nome do favorito:', lerSpotify(url) ? 'Minha playlist' : 'Meu vídeo');
+  if (!titulo?.trim()) return;
+  favoritos.unshift({id: 'fav-' + Date.now(), titulo: titulo.trim(), artista: '', capa: '', previa: '', url});
+  salvarFavoritos();
+  dizer('Salvo em ★ Favoritos.');
+};
+$('sp-abrir-cfg').onclick = () => { abrirCfg(); selecionarAbaCfg('spotify'); };
+
+/* ==================== NAVEGAÇÃO ENTRE ABAS ==================== */
+const secoes = [...document.querySelectorAll('main section')];
+const mapaAba = {hora:0, clima:0, semana:0, musica:1, calendario:2, alarmes:2, timer:2, crono:2, tarefas:3};
+function abrir(n) {
+  secoes.forEach(s => s.classList.toggle('oculto', mapaAba[s.dataset.sec] !== n));
+  $('widgets').classList.toggle('oculto', n !== 0);
+  document.querySelectorAll('[data-aba]').forEach(b => b.classList.toggle('ativa', +b.dataset.aba === n));
+}
+document.querySelectorAll('[data-aba]').forEach(b => b.onclick = () => abrir(+b.dataset.aba));
+abrir(0);
+
+/* ==================== CALENDÁRIO ==================== */
+let mesVisto = 0;
+function mudarMes(n) {
+  mesVisto = n === 0 ? 0 : mesVisto + n;
+  const h = new Date();
+  calendario(mesVisto ? new Date(h.getFullYear(), h.getMonth() + mesVisto, 1) : h);
+}
+$('ant').onclick = () => mudarMes(-1);
+$('prox').onclick = () => mudarMes(1);
+$('hoje-btn').onclick = () => mudarMes(0);
+
+/* ==================== TEMPORIZADOR & CRONÔMETRO ==================== */
+const doisD = n => String(n).padStart(2, '0');
+let fimTimer = 0, duracaoTimer = 0, inicio = 0, acumulado = 0, voltas = [];
+document.querySelectorAll('[data-min]').forEach(b => b.onclick = () => {
+  const m = +b.dataset.min;
+  duracaoTimer = m * 60000;
+  fimTimer = m ? Date.now() + duracaoTimer : 0;
+});
+$('timer-iniciar-custom').onclick = () => {
+  const m = Number($('timer-custom').value);
+  if (m > 0) { duracaoTimer = m * 60000; fimTimer = Date.now() + duracaoTimer; }
+};
+$('cini').onclick = () => {
+  if (inicio) { acumulado += Date.now() - inicio; inicio = 0; $('cini').textContent = 'Continuar'; }
+  else { inicio = Date.now(); $('cini').textContent = 'Pausar'; }
+};
+$('clap').onclick = () => {
+  const t = acumulado + (inicio ? Date.now() - inicio : 0);
+  if (!t) return;
+  voltas.unshift(doisD(Math.floor(t / 60000)) + ':' + doisD(Math.floor(t / 1000) % 60) + ',' + Math.floor(t / 100) % 10);
+  $('laps').innerHTML = voltas.map((v, i) => `<div><span>Volta ${voltas.length - i}</span><b>${v}</b></div>`).join('');
+};
+$('czero').onclick = () => { inicio = acumulado = 0; voltas = []; $('laps').innerHTML = ''; $('cini').textContent = 'Iniciar'; };
+
+setInterval(() => {
+  const rMs = fimTimer ? Math.max(0, fimTimer - Date.now()) : 0;
+  const r = Math.ceil(rMs / 1000);
+  $('tempo').textContent = doisD(Math.floor(r / 60)) + ':' + doisD(r % 60);
+  $('timer-progresso').style.width = (duracaoTimer && fimTimer) ? (100 - (rMs / duracaoTimer) * 100) + '%' : '0%';
+  if (fimTimer && !r) { fimTimer = 0; duracaoTimer = 0; tocar('Temporizador finalizado'); }
+  const t = acumulado + (inicio ? Date.now() - inicio : 0);
+  $('crono').textContent = doisD(Math.floor(t / 60000)) + ':' + doisD(Math.floor(t / 1000) % 60) + ',' + Math.floor(t / 100) % 10;
+  const h = new Date().getHours();
+  const baseOla = h < 5 ? 'Boa noite' : h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite';
+  const nomeUsu = (window.__ibedCfg && window.__ibedCfg.nome) ? window.__ibedCfg.nome.trim() : '';
+  const saudarNome = window.__ibedCfg ? window.__ibedCfg.saudarNome !== false : true;
+  $('ola').textContent = (nomeUsu && saudarNome) ? `${baseOla}, ${nomeUsu}` : baseOla;
+}, 100);
+
+/* ==================== TAREFAS COMPLETAS ==================== */
+let tarefas = lerLS('tarefas', []);
+let filtroTarefa = 'todas';
+
+function mostrarTarefas() {
+  const cfgTar = (window.__ibedCfg && window.__ibedCfg.tarefas) || {};
+  const total = tarefas.length;
+  const conc = tarefas.filter(t => t.ok).length;
+  const pend = total - conc;
+  const pct = total ? Math.round((conc / total) * 100) : 0;
+  $('tar-contagem').textContent = `${pend} pendente(s) · ${conc} concluída(s)`;
+  $('tar-barra').style.width = pct + '%';
+  $('tar-pct').textContent = pct + '%';
+
+  let indices = tarefas.map((_, idx) => idx);
+  if (filtroTarefa === 'pendentes') indices = indices.filter(i => !tarefas[i].ok);
+  else if (filtroTarefa === 'concluidas') indices = indices.filter(i => tarefas[i].ok);
+  else if (filtroTarefa === 'alta') indices = indices.filter(i => (tarefas[i].prio || 'media') === 'alta');
+
+  if (cfgTar.pendentesPrimeiro) indices.sort((a, b) => Number(!!tarefas[a].ok) - Number(!!tarefas[b].ok));
+
+  $('tlista').replaceChildren(...indices.map(i => {
+    const t = tarefas[i];
+    const prio = t.prio || 'media';
+    const li = document.createElement('li');
+    if (t.ok) li.classList.add('concluida');
+    const l = document.createElement('label');
+    const c = document.createElement('input');
+    const n = document.createElement('span');
+    const tag = document.createElement('span');
+    const x = document.createElement('button');
+    c.type = 'checkbox'; c.checked = !!t.ok;
+    n.textContent = t.texto;
+    tag.className = 'prio-tag prio-' + prio;
+    tag.textContent = prio;
+    x.textContent = 'Apagar';
+    x.className = 'btn-perigo';
+    x.style.minHeight = '32px'; x.style.padding = '4px 10px'; x.style.fontSize = '12px';
+    c.onchange = () => { t.ok = c.checked; mostrarTarefas(); };
+    x.onclick = () => {
+      if (cfgTar.confirmarApagar && !confirm(`Apagar "${t.texto}"?`)) return;
+      tarefas.splice(i, 1); mostrarTarefas();
+    };
+    l.append(c, n, tag); li.append(l, x); return li;
+  }));
+  gravarLS('tarefas', tarefas);
+  if (typeof atualizarWidgets === 'function') atualizarWidgets();
+}
+$('tadd').onclick = () => {
+  const v = $('tnova').value.trim();
+  const prio = $('tprio').value;
+  if (!v) return;
+  const pos = (window.__ibedCfg && window.__ibedCfg.tarefas && window.__ibedCfg.tarefas.adicionarTopo) ? 'unshift' : 'push';
+  tarefas[pos]({texto: v, ok: false, prio});
+  $('tnova').value = '';
+  mostrarTarefas();
+};
+$('tnova').onkeydown = e => { if (e.key === 'Enter') $('tadd').click(); };
+document.querySelectorAll('#tar-filtros button').forEach(b => {
+  b.onclick = () => {
+    filtroTarefa = b.dataset.filtro;
+    document.querySelectorAll('#tar-filtros button').forEach(x => x.classList.toggle('ativa', x === b));
+    mostrarTarefas();
+  };
+});
+$('tar-limpar-ok').onclick = () => { tarefas = tarefas.filter(t => !t.ok); mostrarTarefas(); };
+$('tar-exportar').onclick = () => {
+  const txt = tarefas.map(t => `[${t.ok ? 'x' : ' '}] (${t.prio || 'media'}) ${t.texto}`).join('\n') || 'Sem tarefas.';
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([txt], {type: 'text/plain;charset=utf-8'}));
+  a.download = 'ibed-tarefas.txt';
+  a.click();
+};
+mostrarTarefas();
+
+/* ==================== WIDGETS & FLIP CLOCK ==================== */
+$('dormir').onclick = () => $('descanso').classList.add('on');
+$('descanso').onclick = () => $('descanso').classList.remove('on');
+$('wdata').onclick = $('wtar').onclick = () => abrir(3);
+$('walarme').onclick = () => abrir(2);
+$('wradio').onclick = () => $('radio').click();
+$('hant').onclick = () => $('rolagem').scrollBy({left: -400, behavior: 'smooth'});
+$('hprox').onclick = () => $('rolagem').scrollBy({left: 400, behavior: 'smooth'});
+new MutationObserver(() => document.body.classList.toggle('tocando', $('status').textContent.startsWith('Tocando'))).observe($('status'), {childList: true});
+
+function virar(el, v) {
+  if (el.dataset.v === v) return;
+  const antes = el.dataset.v || v;
+  el.dataset.v = v;
+  const meia = (c, x) => `<div class="${c}"><span>${x}</span></div>`;
+  el.innerHTML = meia('t', v) + meia('b', antes) + meia('ft', antes) + meia('fb', v);
+}
+function atualizarWidgets() {
+  const d = new Date(), hm = doisD(d.getHours()) + ':' + doisD(d.getMinutes());
+  virar($('ph'), doisD(d.getHours()));
+  virar($('pm'), doisD(d.getMinutes()));
+  $('wsem').textContent = d.toLocaleDateString('pt-BR', {weekday:'long'});
+  $('wdia').textContent = d.getDate();
+  $('wmes').textContent = d.toLocaleDateString('pt-BR', {month:'long'});
+  const prox = alarmes.map(a => a.hora).find(h => h > hm) || alarmes[0]?.hora || '--:--';
+  $('whora').textContent = prox;
+  $('wqtd').textContent = tarefas.filter(t => !t.ok).length;
+  $('wrtxt').textContent = modo === 'radio' ? (player.paused || player.readyState < 3 ? 'Conectando…' : 'Tocando') : 'Tocar';
+}
+
+/* ==================== CONFIGURAÇÕES, IA & SPOTIFY API ==================== */
+let c = lerLS('config', {});
+c = {
+  ia: 'openai',
+  cidade: 'Goiânia, GO',
+  wake: 'E aí, IBED',
+  saudarNome: true,
+  falarResp: true,
+  iaAcoes: true,
+  wakeLock: true,
+  climaMin: 15,
+  ...c,
+  widgets: {wdata: true, wradio: true, walarme: true, wtar: true, ...(c.widgets || {})},
+  tarefas: {pendentesPrimeiro: false, adicionarTopo: false, ocultarConcluidas: false, confirmarApagar: false, ...(c.tarefas || {})},
+  spotify: {clientId: '', tokens: null, user: null, ...(c.spotify || {})}
+};
+window.__ibedCfg = c;
+
+const gravarCfg = () => { window.__ibedCfg = c; gravarLS('config', c); };
+const BASE = {
+  openai: 'https://api.openai.com/v1',
+  groq: 'https://api.groq.com/openai/v1',
+  openrouter: 'https://openrouter.ai/api/v1',
+  anthropic: 'https://api.anthropic.com/v1',
+  gemini: 'https://generativelanguage.googleapis.com/v1beta'
+};
+const cab = () => c.ia === 'gemini'
+  ? {'x-goog-api-key': c.chave}
+  : c.ia === 'anthropic'
+    ? {'x-api-key': c.chave, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true'}
+    : {Authorization: 'Bearer ' + c.chave};
+
+async function api(caminho, corpo) {
+  const r = await fetch(BASE[c.ia] + caminho, {
+    method: corpo ? 'POST' : 'GET',
+    headers: {...cab(), ...(corpo && {'Content-Type': 'application/json'})},
+    body: corpo && JSON.stringify(corpo)
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error?.message || 'erro ' + r.status);
+  return j;
+}
+
+const aviso = t => { $('c-aviso').textContent = t; };
+const modeloEfetivo = () => ($('c-modelo-manual')?.value.trim()) || c.modeloManual || c.modelo || $('c-modelo').value || '';
+function opcoes(lista) {
+  $('c-modelo').replaceChildren(...lista.map(m => new Option(m, m)));
+  const atual = modeloEfetivo();
+  if (atual && lista.includes(atual)) $('c-modelo').value = atual;
+}
+
+let intervaloClima = setInterval(clima, 15 * 60 * 1000);
+function aplicar() {
+  window.__ibedCfg = c;
+  autoTelaAtiva = c.wakeLock !== false;
+  document.body.classList.remove('t-escura', 't-clara');
+  if (c.tema) document.body.classList.add(c.tema);
+  document.body.classList.toggle('sem-dias', !!c.dias);
+  document.body.classList.toggle('ocultar-concluidas', !!c.tarefas?.ocultarConcluidas);
+  ['wdata','wradio','walarme','wtar'].forEach(k => $(k)?.classList.toggle('oculto', c.widgets?.[k] === false));
+  $('clima-cidade').textContent = c.cidade || 'Goiânia, GO';
+  if (c.url) CLIMA_URL = c.url;
+  clearInterval(intervaloClima);
+  intervaloClima = setInterval(clima, Math.max(5, Number(c.climaMin) || 15) * 60 * 1000);
+  mostrarTarefas();
+  atualizarWidgets();
+  const temModelo = !!modeloEfetivo();
+  $('mic').hidden = !(c.chave && temModelo);
+  $('ia-subtitulo').textContent = `${c.ia.toUpperCase()}${temModelo ? ' · ' + modeloEfetivo() : ''} · Salvo neste dispositivo`;
+  atualizarUISpotify();
+  atualizarDiagnostico();
+}
+
+function selecionarAbaCfg(tabId) {
+  document.querySelectorAll('.cfg-tab').forEach(btn => btn.classList.toggle('ativa', btn.dataset.cfgTab === tabId));
+  document.querySelectorAll('.cfg-pane').forEach(pane => pane.classList.toggle('ativa', pane.id === 'pane-' + tabId));
+  if (tabId === 'atualidade') atualizarDiagnostico();
+  if (tabId === 'spotify') atualizarUISpotify();
+}
+document.querySelectorAll('.cfg-tab').forEach(btn => btn.onclick = () => selecionarAbaCfg(btn.dataset.cfgTab));
+
+function abrirCfg() {
+  $('c-nome').value = c.nome || '';
+  $('c-saudar-nome').checked = c.saudarNome !== false;
+  $('c-cidade').value = c.cidade || 'Goiânia, GO';
+  $('c-tema').value = c.tema || '';
+  $('c-dias').checked = !!c.dias;
+  $('c-wakelock').checked = c.wakeLock !== false;
+  ['wdata','wradio','walarme','wtar'].forEach(k => $('c-' + k).checked = c.widgets?.[k] !== false);
+  $('c-ia').value = c.ia || 'openai';
+  $('c-chave').value = c.chave || '';
+  $('c-modelo-manual').value = c.modeloManual || '';
+  if (c.modelo) opcoes([c.modelo]);
+  $('c-wake').value = c.wake || 'E aí, IBED';
+  $('c-ouvir').checked = !!c.ouvir;
+  $('c-falar-resp').checked = c.falarResp !== false;
+  $('c-ia-acoes').checked = c.iaAcoes !== false;
+  $('t-pendentes-topo').checked = !!c.tarefas?.pendentesPrimeiro;
+  $('t-add-topo').checked = !!c.tarefas?.adicionarTopo;
+  $('t-ocultar-ok').checked = !!c.tarefas?.ocultarConcluidas;
+  $('t-confirmar-apagar').checked = !!c.tarefas?.confirmarApagar;
+  $('c-clima-intervalo').value = String(c.climaMin || 15);
+  $('sp-client-id').value = c.spotify?.clientId || '';
+  $('sp-redirect-uri').value = window.location.origin + window.location.pathname;
+  atualizarUISpotify();
+  atualizarDiagnostico();
+  $('cfg').classList.add('on');
+}
+const fecharCfg = () => $('cfg').classList.remove('on');
+$('c-fechar').onclick = $('cfg-topo-fechar').onclick = fecharCfg;
+$('abrir-config').onclick = abrirCfg;
+
+$('c-ia').onchange = () => { c.modelo = ''; c.modeloManual = ''; $('c-modelo-manual').value = ''; opcoes([]); $('c-chave').value = ''; };
+$('c-buscar').onclick = async () => {
+  c.ia = $('c-ia').value; c.chave = $('c-chave').value.trim();
+  if (!c.chave) return aviso('Insira uma chave de API primeiro.');
+  aviso('Buscando modelos…');
+  try {
+    const j = await api('/models' + (c.ia === 'gemini' ? '?pageSize=200' : ''));
+    const lista = c.ia === 'gemini'
+      ? (j.models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent')).map(m => m.name.replace('models/', ''))
+      : (j.data || []).map(m => m.id);
+    opcoes(lista.sort());
+    aviso(`${lista.length} modelos encontrados. Toque em Salvar alterações.`);
+  } catch (e) { aviso('Erro ao buscar modelos: ' + e.message); }
+};
+
+async function salvar() {
+  const cidadeEntrada = $('c-cidade').value.trim() || 'Goiânia, GO';
+  const cidadeAnterior = c.cidade || 'Goiânia, GO';
+  const manual = $('c-modelo-manual').value.trim();
+  c = {
+    ...c,
+    nome: $('c-nome').value.trim(),
+    saudarNome: $('c-saudar-nome').checked,
+    cidade: cidadeEntrada,
+    tema: $('c-tema').value,
+    dias: $('c-dias').checked,
+    wakeLock: $('c-wakelock').checked,
+    climaMin: Number($('c-clima-intervalo').value) || 15,
+    widgets: {wdata:$('c-wdata').checked, wradio:$('c-wradio').checked, walarme:$('c-walarme').checked, wtar:$('c-wtar').checked},
+    ia: $('c-ia').value,
+    chave: $('c-chave').value.trim(),
+    modelo: manual || $('c-modelo').value || c.modelo || '',
+    modeloManual: manual,
+    wake: $('c-wake').value.trim() || 'E aí, IBED',
+    ouvir: $('c-ouvir').checked,
+    falarResp: $('c-falar-resp').checked,
+    iaAcoes: $('c-ia-acoes').checked,
+    tarefas: {pendentesPrimeiro:$('t-pendentes-topo').checked, adicionarTopo:$('t-add-topo').checked, ocultarConcluidas:$('t-ocultar-ok').checked, confirmarApagar:$('t-confirmar-apagar').checked},
+    spotify: {...c.spotify, clientId: $('sp-client-id').value.trim()}
+  };
+  if (cidadeEntrada !== cidadeAnterior) {
+    try {
+      const busca = cidadeEntrada.split(',')[0].trim();
+      const j = await (await fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&language=pt&name=' + encodeURIComponent(busca))).json();
+      const l = j.results && j.results[0];
+      if (l) {
+        c.cidade = l.name + (l.admin1 ? ', ' + l.admin1 : '');
+        c.url = CLIMA_URL.replace(/latitude=[^&]+&longitude=[^&]+/, `latitude=${l.latitude}&longitude=${l.longitude}`);
+        CLIMA_URL = c.url; clima();
+      }
+    } catch (e) {}
+  }
+  gravarCfg(); aplicar();
+  aviso('Alterações salvas neste dispositivo.');
+}
+$('c-salvar').onclick = salvar;
+$('c-apagar').onclick = () => { c.chave = c.modelo = c.modeloManual = ''; gravarCfg(); $('c-chave').value = ''; $('c-modelo-manual').value = ''; aplicar(); aviso('Chave apagada deste dispositivo.'); };
+$('c-testar').onclick = async () => { await salvar(); if (!c.chave || !modeloEfetivo()) return aviso('Configure chave e modelo.'); perguntar('Diga oi confirmando que funciona.'); };
+$('t-limpar-ok').onclick = () => { tarefas = tarefas.filter(t => !t.ok); mostrarTarefas(); atualizarDiagnostico(); aviso('Tarefas concluídas removidas.'); };
+$('t-ir-aba').onclick = () => { fecharCfg(); abrir(3); };
+$('sys-atualizar-clima').onclick = () => { clima(); aviso('Clima atualizado.'); };
+$('sys-recarregar').onclick = () => location.reload();
+
+function atualizarDiagnostico() {
+  const pend = tarefas.filter(t => !t.ok).length;
+  $('t-resumo-cfg').textContent = `${tarefas.length} tarefa(s) · ${pend} pendente(s)`;
+  const spOk = !!(c.spotify?.tokens?.access_token);
+  const iaOk = !!(c.chave && modeloEfetivo());
+  $('sys-status-lista').innerHTML = [
+    ['Clima (Open-Meteo)', 'Ativo', 'ok', `${c.cidade} · ${c.climaMin} min`],
+    ['Spotify Embed', 'Salvo', 'ok', 'Link, tema e favoritos salvos no dispositivo'],
+    ['Spotify API (OAuth)', spOk ? 'Conectado' : 'Opcional', spOk ? 'ok' : 'warn', spOk ? (c.spotify.user?.display_name || 'Conectado') : 'Requer Client ID'],
+    ['Inteligência Artificial', iaOk ? 'Salva' : 'Pendente', iaOk ? 'ok' : 'warn', `${c.ia} · ${modeloEfetivo() || 'nenhum'}`]
+  ].map(([n, e, cls, d]) => `<div class="cfg-item"><div><b>${n}</b><small>${d}</small></div><span class="cfg-badge ${cls}">${e}</span></div>`).join('');
+  let kb = 0;
+  try { kb = Object.keys(localStorage).reduce((s, k) => s + k.length + (localStorage.getItem(k) || '').length, 0) / 1024; } catch (e) {}
+  $('sys-info-tec').innerHTML = `Armazenamento local em uso: <strong>${kb.toFixed(1)} KB</strong><br>Conversas salvas: <strong>${conversas.length}</strong><br>HTTPS seguro: <strong>${window.isSecureContext ? 'Sim' : 'Não'}</strong>`;
+}
+
+/* ==================== SPOTIFY OAUTH PKCE ==================== */
+const redirectUriSpotify = () => window.location.origin + window.location.pathname;
+function atualizarUISpotify() {
+  const tok = c.spotify?.tokens;
+  const ok = !!(tok && tok.access_token);
+  $('sp-status-badge').textContent = ok ? 'Conectado' : 'Desconectado';
+  $('sp-status-badge').className = 'cfg-badge ' + (ok ? 'ok' : 'warn');
+  $('sp-mini-badge').textContent = ok ? 'Spotify API conectada' : 'Sem conta Spotify';
+  $('sp-mini-badge').className = 'cfg-badge ' + (ok ? 'ok' : 'warn');
+  $('sp-user-info').textContent = ok ? (c.spotify.user?.display_name || 'Conta conectada') : 'OAuth + PKCE salvo no dispositivo';
+}
+$('sp-conectar').onclick = async () => {
+  const clientId = ($('sp-client-id').value || c.spotify?.clientId || '').trim();
+  if (!clientId) return aviso('Informe o Client ID do Spotify.');
+  c.spotify.clientId = clientId; gravarCfg();
+  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~';
+  const arr = new Uint8Array(64); crypto.getRandomValues(arr);
+  const verifier = [...arr].map(x => chars[x % chars.length]).join('');
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier));
+  const challenge = btoa(String.fromCharCode(...new Uint8Array(digest))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  sessionStorage.setItem('ibed_sp_verifier', verifier);
+  const p = new URLSearchParams({
+    response_type: 'code', client_id: clientId,
+    scope: 'user-read-private user-library-read playlist-read-private user-read-playback-state user-modify-playback-state',
+    redirect_uri: redirectUriSpotify(), code_challenge_method: 'S256', code_challenge: challenge
+  });
+  location.href = 'https://accounts.spotify.com/authorize?' + p.toString();
+};
+let renovando = null;
+function renovarSpotify() {
+  const tok = c.spotify?.tokens;
+  if (!tok?.refresh_token) return Promise.reject(new Error('Sessão do Spotify expirou. Conecte de novo.'));
+  renovando = renovando || fetch('https://accounts.spotify.com/api/token', {
+    method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+    body: new URLSearchParams({grant_type:'refresh_token', refresh_token:tok.refresh_token, client_id:c.spotify.clientId})
+  }).then(r => r.json()).then(j => {
+    if (!j.access_token) throw new Error('Sessão do Spotify expirou. Conecte de novo.');
+    c.spotify.tokens = {access_token:j.access_token, refresh_token:j.refresh_token || tok.refresh_token, expires_at:Date.now() + (j.expires_in || 3600) * 1000};
+    gravarCfg();
+  }).finally(() => { renovando = null; });
+  return renovando;
+}
+async function spotifyApi(path, method = 'GET', payload = null) {
+  if (c.spotify?.tokens?.expires_at < Date.now() + 60000) await renovarSpotify();
+  const tok = c.spotify?.tokens;
+  if (!tok?.access_token) throw new Error('Spotify não conectado.');
+  const r = await fetch('https://api.spotify.com/v1' + path, {
+    method, headers: {Authorization: 'Bearer ' + tok.access_token, ...(payload ? {'Content-Type': 'application/json'} : {})},
+    body: payload ? JSON.stringify(payload) : undefined
+  });
+  if (r.status === 204) return {};
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error?.message || 'Erro Spotify ' + r.status);
+  return j;
+}
+$('sp-atualizar-lib').onclick = async () => {
+  try {
+    const [perfil, playlists] = await Promise.all([spotifyApi('/me'), spotifyApi('/me/playlists?limit=20')]);
+    c.spotify.user = {display_name: perfil.display_name || perfil.id}; gravarCfg(); atualizarUISpotify();
+    $('sp-biblioteca').innerHTML = (playlists.items || []).map(p => `<div class="cfg-item"><div><b>${esc(p.name)}</b><small>${p.items?.total ?? p.tracks?.total ?? '–'} faixas</small></div><button type="button" data-sp-uri="${p.uri}">Tocar</button></div>`).join('') || '<p class="soft">Nenhuma playlist.</p>';
+    $('sp-biblioteca').querySelectorAll('[data-sp-uri]').forEach(b => b.onclick = () => { parar(); spotifyApi('/me/player/play', 'PUT', {context_uri: b.dataset.spUri}).then(() => { remoto = true; }).catch(e => aviso(e.message)); });
+  } catch (e) { aviso(e.message); }
+};
+$('sp-desconectar').onclick = () => { c.spotify.tokens = null; c.spotify.user = null; gravarCfg(); atualizarUISpotify(); aviso('Spotify desconectado.'); };
+$('sp-play').onclick = () => { parar(); spotifyApi('/me/player/play', 'PUT', {}).then(() => { remoto = true; }).catch(e => aviso(e.message)); };
+$('sp-pause').onclick = () => spotifyApi('/me/player/pause', 'PUT').catch(e => aviso(e.message));
+$('sp-next').onclick = () => spotifyApi('/me/player/next', 'POST').catch(e => aviso(e.message));
+$('sp-prev').onclick = () => spotifyApi('/me/player/previous', 'POST').catch(e => aviso(e.message));
+
+(() => {
+  const code = new URLSearchParams(location.search).get('code');
+  const verifier = sessionStorage.getItem('ibed_sp_verifier');
+  if (!code || !verifier || !c.spotify?.clientId) return;
+  history.replaceState({}, document.title, redirectUriSpotify());
+  fetch('https://accounts.spotify.com/api/token', {
+    method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+    body: new URLSearchParams({grant_type:'authorization_code', code, redirect_uri:redirectUriSpotify(), client_id:c.spotify.clientId, code_verifier:verifier})
+  }).then(r => r.json()).then(j => {
+    if (j.access_token) {
+      c.spotify.tokens = {access_token:j.access_token, refresh_token:j.refresh_token || '', expires_at:Date.now() + (j.expires_in || 3600) * 1000};
+      gravarCfg(); atualizarUISpotify(); aviso('Spotify conectado e salvo neste dispositivo!');
+    }
+  }).catch(() => {});
+})();
+
+/* ==================== CONVERSAS & IA SALVAS NO DISPOSITIVO ==================== */
+let conversas = lerLS('ibed_conversas', []);
+let conversaAtual = localStorage.getItem('ibed_conversa_atual') || '';
+function salvarConversas() {
+  gravarLS('ibed_conversas', conversas);
+  try { localStorage.setItem('ibed_conversa_atual', conversaAtual); } catch (e) {}
+}
+function conversa() {
+  let x = conversas.find(v => v.id === conversaAtual);
+  if (!x) {
+    x = {id: String(Date.now()), titulo: 'Nova conversa', mensagens: []};
+    conversas.unshift(x); conversaAtual = x.id; salvarConversas();
+  }
+  return x;
+}
+function adicionarMensagem(role, content) {
+  const x = conversa();
+  x.mensagens.push({role, content, quando: Date.now()});
+  if (x.titulo === 'Nova conversa' && role === 'user') x.titulo = content.slice(0, 42) + (content.length > 42 ? '…' : '');
+  salvarConversas(); renderMensagens();
+}
+function renderMensagens() {
+  const box = $('ia-mensagens');
+  const x = conversas.find(v => v.id === conversaAtual);
+  box.replaceChildren();
+  if (!x || !x.mensagens.length) {
+    const p = document.createElement('p'); p.className = 'ibed-boasvindas';
+    p.textContent = 'Olá! Suas conversas ficam salvas automaticamente neste dispositivo.';
+    box.append(p); return;
+  }
+  x.mensagens.forEach(m => {
+    const p = document.createElement('p');
+    p.className = 'ibed-msg ' + m.role; p.textContent = m.content;
+    box.append(p);
+  });
+  box.scrollTop = box.scrollHeight;
+}
+function renderConversas() {
+  const box = $('conv-lista'); box.replaceChildren();
+  conversas.forEach(x => {
+    const row = document.createElement('div'); row.className = 'ibed-conv';
+    const open = document.createElement('button'); open.textContent = x.titulo || 'Conversa';
+    open.onclick = () => { conversaAtual = x.id; salvarConversas(); renderMensagens(); $('conversas-painel').classList.remove('on'); $('ia-painel').classList.add('on'); };
+    const del = document.createElement('button'); del.textContent = 'Apagar';
+    del.onclick = () => { conversas = conversas.filter(v => v.id !== x.id); if (conversaAtual === x.id) conversaAtual = ''; salvarConversas(); renderConversas(); };
+    row.append(open, del); box.append(row);
+  });
+  if (!conversas.length) box.innerHTML = '<p class="soft">Nenhuma conversa salva ainda.</p>';
+}
+$('abrir-ia').onclick = () => { $('ia-painel').classList.add('on'); renderMensagens(); setTimeout(() => $('ia-texto').focus(), 80); };
+$('abrir-conversas').onclick = () => { $('conversas-painel').classList.add('on'); renderConversas(); };
+$('ia-fechar').onclick = () => $('ia-painel').classList.remove('on');
+$('conv-fechar').onclick = () => $('conversas-painel').classList.remove('on');
+$('conv-nova').onclick = () => { conversaAtual = String(Date.now()); conversas.unshift({id: conversaAtual, titulo: 'Nova conversa', mensagens: []}); salvarConversas(); renderMensagens(); renderConversas(); };
+$('ia-form').onsubmit = e => { e.preventDefault(); const v = $('ia-texto').value.trim(); if (v) { $('ia-texto').value = ''; perguntar(v, true); } };
+
+async function perguntar(q, fromChat = false) {
+  if (fromChat) adicionarMensagem('user', q);
+  const modeloAtivo = modeloEfetivo();
+  if (!c.chave || !modeloAtivo) {
+    const msg = 'Configure sua chave da API e modelo em Ajustes → Inteligência Artificial.';
+    if (fromChat) adicionarMensagem('assistant', msg);
+    return;
+  }
+  let resp = '';
+  try {
+    const sis = `Você é o IBED, assistente pessoal do dashboard. Agora: ${new Date().toLocaleString('pt-BR')}.`;
+    const msgs = conversa().mensagens.filter(m => m.role === 'user' || m.role === 'assistant').map(m => ({role: m.role, content: m.content}));
+    if (c.ia === 'gemini') {
+      const j = await api(`/models/${modeloAtivo}:generateContent`, {systemInstruction:{parts:[{text:sis}]}, contents:msgs.map(m => ({role:m.role==='user'?'user':'model', parts:[{text:m.content}]}))});
+      resp = j.candidates[0].content.parts.map(x => x.text || '').join('');
+    } else if (c.ia === 'anthropic') {
+      const j = await api('/messages', {model:modeloAtivo, max_tokens:600, system:sis, messages:msgs});
+      resp = j.content.map(x => x.text || '').join('');
+    } else {
+      const j = await api('/chat/completions', {model:modeloAtivo, messages:[{role:'system', content:sis}, ...msgs]});
+      resp = j.choices?.[0]?.message?.content || '';
+    }
+  } catch (e) { resp = 'Erro: ' + e.message; }
+  if (fromChat) adicionarMensagem('assistant', resp);
+}
+
+/* ==================== INIT ==================== */
+listar(); tique(); clima(); manterTela();
+setInterval(tique, 1000);
+setInterval(atualizarWidgets, 500);
+aplicar();
+renderConversas();
+</script>
+</body>
+</html>
